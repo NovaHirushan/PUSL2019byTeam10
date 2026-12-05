@@ -1,15 +1,17 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from "react-router-dom";
+import { useRecoilValue } from "recoil";
+import { userState } from "../../atoms";
 
-const PrivateRoute = ({ children }) => {
-  const user = JSON.parse(localStorage.getItem('user')) || null;
-  const { pathname } = useLocation();
+const PrivateRoute=({children})=>{
+  const User=useRecoilValue(userState);
+  const Token=localStorage.getItem("PouncersToken");
+  const {pathname}=useLocation();
 
-  return user ? (
+  return User&&Token?(
     children
-  ) : (
-    <Navigate to='/login' state={{ from: pathname }} replace />
-  )
+  ):(
+    <Navigate to="/login" state={{from:pathname}} replace />
+  );
+};
 
-}
-
-export default PrivateRoute
+export default PrivateRoute;

@@ -1,103 +1,72 @@
-import { useEffect } from 'react';
-import './Footer.scss';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Footer.scss";
 
-const Footer = () => {
+const Footer=()=>{
+  const [LogoVisible,SetLogoVisible]=useState(true);
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  return(
+    <footer className="pouncers-footer">
+      <div className="footer-inner">
+        <div className="footer-grid">
+          <div className="brand-col">
+            <Link to="/" className="footer-brand">
+              {LogoVisible&&(
+                <img
+                  src="/media/logo.png"
+                  alt="Pouncers"
+                  onError={()=>SetLogoVisible(false)}
+                />
+              )}
+              <span>
+                pouncers<b>.</b>
+              </span>
+            </Link>
+            <p>
+              Enterprise AI engineering marketplace with milestone escrow, compute line-item budgeting, and real-time DLP governance.
+            </p>
+          </div>
 
-  return (
-    <div className='footer'>
-      <div className="container">
-        <div className="top">
-          <div className="item">
-            <h1>Categories</h1>
-            <span>Graphic & Design</span>
-            <span>Digital Marketing</span>
-            <span>Writing & Translation</span>
-            <span>Video & Animation</span>
-            <span>Music & Audio</span>
-            <span>Programming & Tech</span>
-            <span>Data</span>
-            <span>Business</span>
-            <span>Lifestyle</span>
-            <span>Photography</span>
-            <span>Sitemap</span>
+          <div className="link-col">
+            <h4>AI Domains</h4>
+            <Link to="/gigs?domain=GENAI">Generative AI &amp; Agents</Link>
+            <Link to="/gigs?domain=ML">Machine Learning</Link>
+            <Link to="/gigs?domain=DL">Deep Learning</Link>
+            <Link to="/gigs?domain=NLP">Natural Language</Link>
+            <Link to="/gigs?domain=CV">Computer Vision</Link>
+            <Link to="/gigs?domain=DA">Data Analytics</Link>
           </div>
-          <div className="item">
-            <h1>About</h1>
-            <span>Careers</span>
-            <span>Press & News</span>
-            <span>Partnership</span>
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Intellectual Property Claims</span>
-            <span>Investor Relations</span>
+
+          <div className="link-col">
+            <h4>Marketplace</h4>
+            <Link to="/gigs">Explore Claws</Link>
+            <Link to="/hunts">AI Project Hunts</Link>
+            <Link to="/organize">Publish a Claw</Link>
+            <Link to="/orders">Active Engagements</Link>
           </div>
-          <div className="item">
-            <h1>Support</h1>
-            <span>Help & Support</span>
-            <span>Trust & Safety</span>
-            <span>Selling on Fiverr</span>
-            <span>Buying on Fiverr</span>
-          </div>
-          <div className="item">
-            <h1>Community</h1>
-            <span>Events</span>
-            <span>Blog</span>
-            <span>Forum</span>
-            <span>Community Standards</span>
-            <span>Podcast</span>
-            <span>Affiliats</span>
-            <span>Invite a Friend</span>
-          </div>
-          <div className="item">
-            <h1>More From Fiverr</h1>
-            <span>Fiverr Business</span>
-            <span>Fiverr Pro</span>
-            <span>Fiverr Studios</span>
-            <span>Fiverr Logo Maker</span>
-            <span>Fiverr Guild</span>
-            <span>Get Inspired</span>
-            <span>Fiverr Select</span>
-            <span>Clear Voice</span>
-            <span>Fiverr Workspace</span>
-            <span>Learn</span>
-            <span>Working Not Working</span>
+
+          <div className="link-col">
+            <h4>Governance &amp; Ledger</h4>
+            <Link to="/wallet">Double-Entry Wallet</Link>
+            <Link to="/messages">DLP Thread Center</Link>
+            <Link to="/admin">Staff Command Center</Link>
+            <Link to="/register">Join Pouncers</Link>
           </div>
         </div>
-        <hr />
-        <div className="bottom">
-          <div className="left">
-            <h2>fiverr</h2>
-            <span>© Fiverr International Ltd. {new Date().getFullYear()}</span>
-          </div>
-          <div className="right">
-            <div className="social">
-              <img src="./media/twitter.png" alt="" />
-              <img src="./media/facebook.png" alt="" />
-              <img src="./media/linkedin.png" alt="" />
-              <img src="./media/pinterest.png" alt="" />
-              <img src="./media/instagram.png" alt="" />
-            </div>
-            <div className="link">
-              <img src="./media/language.png" alt="" />
-              <span>English</span>
-            </div>
-            <div className="link">
-              <img src="./media/coin.png" alt="" />
-              <span>USD</span>
-            </div>
-            <div className="link">
-              <img src="./media/accessibility.png" alt="" />
-              <span>USD</span>
-            </div>
+
+        <div className="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} Pouncers.com. All rights reserved.</span>
+          <div className="protocol-badges">
+            <span>SQL ESCROW</span>
+            <span>&bull;</span>
+            <span>SHA-256 ARTIFACTS</span>
+            <span>&bull;</span>
+            <span>DLP GUARD</span>
           </div>
         </div>
       </div>
-    </div>
-  )
-}
+    </footer>
+  );
+};
 
-export default Footer
+export default Footer;

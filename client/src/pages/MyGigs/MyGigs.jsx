@@ -1,102 +1,98 @@
-import toast from 'react-hot-toast';
-import { useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { axiosFetch } from '../../utils';
-import { useRecoilValue } from 'recoil';
-import { userState } from '../../atoms';
-import { Loader } from '../../components';
-import './MyGigs.scss';
+import { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { useRecoilValue } from "recoil";
+import { userState } from "../../atoms";
+import { Loader } from "../../components";
+import { axiosFetch } from "../../utils";
+import "./MyGigs.scss";
 
-const MyGigs = () => {
-  const user = useRecoilValue(userState);
-  const navigate = useNavigate();
+const MyGigs=()=>{
+  const User=useRecoilValue(userState);
+  const Navigate=useNavigate();
 
-  const queryClient = useQueryClient();
-  const { isLoading, error, data } = useQuery({
-    queryKey: ['my-gigs'],
-    queryFn: () =>
-      axiosFetch(`/gigs?userID=${user._id}`)
-        .then(({ data }) => {
-          console.table(data)
-          return data;
-        })
-        .catch(({ response }) => {
-          console.log(response.data);
-        })
+  useEffect(()=>{
+    window.scrollTo(0,0);
+  },[]);
+
+  const {isLoading,error,data:MyClaws=[]}=useQuery({
+    queryKey:["my-claws",User?.UserId],
+    enabled:Boolean(User?.UserId),
+    queryFn:async()=>{
+      const Res=await axiosFetch.get("/claws");
+      const AllClaws=Res.data.Claws||[];
+      return AllClaws.filter((C)=>C.PouncerId===User.UserId);
+    }
   });
 
-  const mutation = useMutation({
-    mutationFn: (_id) =>
-      axiosFetch.delete(`/gigs/${_id}`)
-    ,
-    onSuccess: () =>
-      queryClient.invalidateQueries(['my-gigs'])
-  });
-
-  const handleGigDelete = (gig) => {
-    mutation.mutate(gig._id);
-    toast.success(gig.title + ' deleted successfully!');
+  if(isLoading){
+    return(
+      <div className="myGigs">
+        <div className="loader"><Loader size={35} /></div>
+      </div>
+    );
   }
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  if(error){
+    return(
+      <div className="myGigs">
+        <div className="container">
+          <p>{error.CleanMessage||"Failed to load your Claws."}</p>
+        </div>
+      </div>
+    );
+  }
 
-  return (
-    <div className='myGigs'>
-      {
-        isLoading
-          ? <div className='loader'> <Loader size={35} /> </div>
-          : error
-            ? 'Something went wrong'
-            : <div className="container">
-              <div className="title">
-                <h1>My Gigs</h1>
-                <Link to='/organize' className='link'>
-                  <button>Add New Gig</button>
-                </Link>
-              </div>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Image</th>
-                    <th>Title</th>
-                    <th>Price</th>
-                    <th>Sales</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {
-                    data.map((gig) => (
-                      <tr key={gig._id} onClick={() => navigate(`/gig/${gig._id}`)}>
-                        <td>
-                          <img
-                            className="cover"
-                            src={gig.cover}
-                            alt=""
-                          />
-                        </td>
-                        <td>{gig.title}</td>
-                        <td>{gig.price.toLocaleString("en-IN", {
-                          maximumFractionDigits: 0,
-                          style: "currency",
-                          currency: "INR",
-                        })}</td>
-                        <td>{gig.sales}</td>
-                        <td>
-                          <img className='delete' src="./media/delete.png" alt="delete" onClick={() => handleGigDelete(gig)} />
-                        </td>
-                      </tr>
-                    ))
-                  }
-                </tbody>
-              </table>
-            </div>
-      }
+  return(
+    <div className="myGigs">
+      <div className="container">
+        <div className="title">
+          <h1>My Published Claws</h1>
+          <Link to="/organize" className="link">
+            <button type="button">Publish New Claw</button>
+          </Link>
+        </div>
+
+        {MyClaws.length===0?(
+          <p>You have not published any AI Claws yet. Click "Publish New Claw" to create your first 3-tier service.</p>
+        ):(
+          <table>
+            <thead>
+              <tr>
+                <th>Domain / Specialty</th>
+                <th>Title</th>
+                <th>Starting Price</th>
+                <th>Rating</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MyClaws.map((Claw)=>(
+                <tr
+                  key={Claw.ClawId}
+                  style={{cursor:"pointer"}}
+                  onClick={()=>Navigate(`/gig/${Claw.ClawId}`)}
+                >
+                  <td>
+                    <strong>{Claw.DomainCode}</strong>
+                    <div style={{fontSize:"12px",color:"#64748b"}}>{Claw.SpecialtyName}</div>
+                  </td>
+                  <td>{Claw.Title}</td>
+                  <td>${Number(Claw.StartingPriceUsd||0).toFixed(2)}</td>
+                  <td>
+                    {Number(Claw.BayesianRating||0)>0
+                      ?`${Number(Claw.BayesianRating).toFixed(2)} ★`
+                      :"New"}
+                  </td>
+                  <td style={{textTransform:"capitalize"}}>{Claw.ClawStatus}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default MyGigs
+export default MyGigs;

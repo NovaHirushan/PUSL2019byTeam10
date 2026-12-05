@@ -1,82 +1,104 @@
-import toast from 'react-hot-toast';
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { axiosFetch } from '../../../utils';
-import { useRecoilState } from 'recoil';
-import { userState } from '../../../atoms';
-import './Login.scss';
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useSetRecoilState } from "recoil";
+import toast from "react-hot-toast";
+import { userState } from "../../../atoms";
+import { LoginUser } from "../../../utils/authService";
+import "./Login.scss";
 
-const initialState = {
-  username: '',
-  password: ''
-}
+const Login=()=>{
+  const [FormInput,SetFormInput]=useState({Email:"",Password:""});
+  const [ErrorMsg,SetErrorMsg]=useState(null);
+  const [Loading,SetLoading]=useState(false);
+  const [LogoVisible,SetLogoVisible]=useState(true);
+  const SetUser=useSetRecoilState(userState);
+  const Navigate=useNavigate();
+  const Location=useLocation();
 
-const Login = () => {
-  const [formInput, setFormInput] = useState(initialState);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [user, setUser] = useRecoilState(userState);
-  const navigate = useNavigate();
+  useEffect(()=>{
+    window.scrollTo(0,0);
+  },[]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  const HandleChange=(Event)=>{
+    const {name,value}=Event.target;
+    SetFormInput((Prev)=>({...Prev,[name]:value}));
+  };
 
-  const handleFormInput = (event) => {
-    const { value, name } = event.target;
-    setFormInput({
-      ...formInput,
-      [name]: value
-    });
-  }
-
-  const handleFormSubmit = async (event) => {
-    event.preventDefault();
-
-    for(let key in formInput) {
-      if(formInput[key] === '') {
-        toast.error('Please fill all input fields: ' + key);
-        return;
-      }
+  const HandleSubmit=async(Event)=>{
+    Event.preventDefault();
+    if(!FormInput.Email.trim()||!FormInput.Password){
+      toast.error("Please enter both email and password.");
+      return;
     }
-
-    setLoading(true);
-    try {
-      const { data } = await axiosFetch.post('/auth/login', formInput);
-      localStorage.setItem('user', JSON.stringify(data.user));
-      setUser(data.user);
-      toast.success("Welcome back!", {
-        duration: 3000,
-        icon: "😃"
-      });
-      navigate('/');
+    SetLoading(true);
+    SetErrorMsg(null);
+    try{
+      const Data=await LoginUser(FormInput.Email.trim(),FormInput.Password);
+      SetUser(Data.User);
+      toast.success(`Welcome back, ${Data.User.DisplayName}!`);
+      Navigate(Location.state?.from||"/",{replace:true});
+    }catch(Err){
+      const Msg=Err.CleanMessage||"Login failed.";
+      SetErrorMsg(Msg);
+      toast.error(Msg);
+    }finally{
+      SetLoading(false);
     }
-    catch ({ response: { data } }) {
-      setError(data.message);
-      toast.error(data.message, {
-        duration: 3000,
-      });
-    }
-    finally {
-      setLoading(false);
-      setError(null);
-    }
-  }
+  };
 
-  return (
-    <div className='login'>
-      <form action="" onSubmit={handleFormSubmit}>
-        <h1>Sign in</h1>
-        <label htmlFor="">Username</label>
-        <input name='username' placeholder='johndoe' onChange={handleFormInput} />
+  return(
+    <div className="auth-page">
+      <form className="auth-card" onSubmit={HandleSubmit}>
+        <Link to="/" className="auth-brand">
+          {LogoVisible&&(
+            <img src="/media/logo.png" alt="Pouncers" onError={()=>SetLogoVisible(false)} />
+          )}
+          <span>pouncers<b>.</b></span>
+        </Link>
 
-        <label htmlFor="">Password</label>
-        <input name='password' type='password' placeholder='password' onChange={handleFormInput} />
-        <button disabled={loading} type='submit'>{ loading ? 'Loading' : 'Login' }</button>
-        <span>{error && error}</span>
+        <div className="auth-header">
+          <h1>Welcome back</h1>
+          <p>Sign in to manage your AI Claws, Hunts, and escrow engagements.</p>
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="Email">Email Address</label>
+          <input
+            id="Email"
+            name="Email"
+            type="email"
+            className="input-control"
+            placeholder="you@domain.com"
+            value={FormInput.Email}
+            onChange={HandleChange}
+          />
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="Password">Password</label>
+          <input
+            id="Password"
+            name="Password"
+            type="password"
+            className="input-control"
+            placeholder="Enter your password"
+            value={FormInput.Password}
+            onChange={HandleChange}
+          />
+        </div>
+
+        {ErrorMsg&&<div className="auth-error">{ErrorMsg}</div>}
+
+        <button className="btn-primary" style={{width:"100%",padding:"12px"}} disabled={Loading} type="submit">
+          {Loading?"Signing in...":"Sign In"}
+        </button>
+
+        <p className="auth-footer-link">
+          New to Pouncers? <Link to="/register">Create an account</Link>
+        </p>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

@@ -1,166 +1,266 @@
-import toast from 'react-hot-toast';
-import { useEffect, useReducer, useState } from 'react';
-import { useQueryClient, useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
-import { gigReducer, initialState } from '../../reducers/gigReducer';
-import { cards } from '../../data';
-import { axiosFetch, generateImageURL } from '../../utils';
-import { useRecoilValue } from 'recoil';
-import { userState } from '../../atoms';
-import './Add.scss';
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRecoilValue } from "recoil";
+import toast from "react-hot-toast";
+import { userState } from "../../atoms";
+import { axiosFetch } from "../../utils";
+import "./Add.scss";
 
-const Add = () => {
-  const user = useRecoilValue(userState);
-  const [state, dispatch] = useReducer(gigReducer, initialState);
-  const [coverImage, setCoverImage] = useState(null);
-  const [gigImages, setGigImages] = useState([]);
-  const [uploading, setUploading] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
+const Add=()=>{
+  const User=useRecoilValue(userState);
+  const Navigate=useNavigate();
+  const QueryClient=useQueryClient();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [])
+  const [SelectedDomainId,SetSelectedDomainId]=useState("");
+  const [FormInput,SetFormInput]=useState({
+    SpecialtyId:"",
+    Title:"",
+    Summary:"",
+    BasicPriceUsd:"100",
+    BasicComputeUsd:"0",
+    BasicDays:"5",
+    StandardPriceUsd:"250",
+    StandardComputeUsd:"25",
+    StandardDays:"10",
+    PremiumPriceUsd:"500",
+    PremiumComputeUsd:"50",
+    PremiumDays:"21"
+  });
 
-  const mutation = useMutation({
-    mutationFn: (gig) =>
-      axiosFetch.post('/gigs', gig)
-      .then(({data}) => {
-        return data;
-      })
-      .catch(({response}) => {
-        toast.error(response.data.message);
-      })
-    ,
-    onSuccess: () => 
-      queryClient.invalidateQueries(['my-gigs'])
-  })
+  useEffect(()=>{
+    window.scrollTo(0,0);
+  },[]);
 
-  const handleFormCange = (event) => {
-    const { name, value } = event.target;
-    dispatch({
-      type: 'CHANGE_INPUT',
-      payload: { name, value }
-    })
-  }
+  const {data:TaxonomyData}=useQuery({
+    queryKey:["taxonomy"],
+    queryFn:async()=>{
+      const {data}=await axiosFetch.get("/taxonomy");
+      return data;
+    },
+    staleTime:5*60*1000
+  });
 
-  const handleFormFeature = (event) => {
-    event.preventDefault();
-    dispatch({
-      type: 'ADD_FEATURE',
-      payload: event.target[0].value
-    })
-    event.target.reset();
-  }
+  const Domains=TaxonomyData?.Domains||[];
+  const Specialties=TaxonomyData?.Specialties||[];
 
-  const handleImageUploads = async () => {
-    try {
-      setUploading(true);
-      const cover = await generateImageURL(coverImage);
-      const images = await Promise.all(
-        [...gigImages].map(async (img) => await generateImageURL(img))
-      )
-      dispatch({
-        type: 'ADD_IMAGES',
-        payload: { cover: cover.url, images: images.map((img) => img.url) }
-      })
-      setUploading(false);
-      setDisabled(true);
+  const FilteredSpecialties=useMemo(()=>{
+    if(!SelectedDomainId)return Specialties;
+    return Specialties.filter((S)=>String(S.DomainId)===String(SelectedDomainId));
+  },[Specialties,SelectedDomainId]);
+
+  const CreateMutation=useMutation({
+    mutationFn:async(Payload)=>{
+      const {data}=await axiosFetch.post("/claws",Payload);
+      return data;
+    },
+    onSuccess:(Data)=>{
+      QueryClient.invalidateQueries({queryKey:["claws"]});
+      toast.success("Claw published to the Pouncers marketplace!");
+      const NewClawId=Data.Claw?.ClawId;
+      Navigate(NewClawId?`/gig/${NewClawId}`:"/my-gigs");
+    },
+    onError:(Err)=>{
+      toast.error(Err.CleanMessage||"Failed to publish Claw.");
     }
-    catch (error) {
-      console.log(error);
-      setUploading(false);
+  });
+
+  const HandleChange=(Event)=>{
+    const {name,value}=Event.target;
+    SetFormInput((Prev)=>({...Prev,[name]:value}));
+  };
+
+  const HandleSubmit=(Event)=>{
+    Event.preventDefault();
+    const SpecialtyId=Number(FormInput.SpecialtyId);
+    if(!SpecialtyId){
+      toast.error("Please select an AI specialty.");
+      return;
     }
-  }
-
-  const handleFormSubmit = (event) => {
-    event.preventDefault();
-    const form = {...state, userID: user._id}
-    for(let key in form) {
-      if(form[key] === '' || form[key].length === 0) {
-        toast.error('Please fill input field: ' + key);
-        return;
-      }
+    if(FormInput.Title.trim().length<8){
+      toast.error("Title must be at least 8 characters.");
+      return;
     }
-    toast.success("Congratulations! You're on the market!")
-    mutation.mutate(form);
-    setTimeout(() => {
-      navigate('/my-gigs');
-    }, 2000);
-  }
+    if(FormInput.Summary.trim().length<15){
+      toast.error("Summary must be at least 15 characters.");
+      return;
+    }
 
-  return (
-    <div className='add'>
-      <div className="container">
-        <h1>Add New Gig</h1>
-        <div className="sections">
-          <div className="left">
-            <label htmlFor="">Title</label>
-            <input name='title' type="text" placeholder="e.g. I will do something I'm really good at" onChange={handleFormCange} />
+    const Payload={
+      SpecialtyId,
+      Title:FormInput.Title.trim(),
+      Summary:FormInput.Summary.trim(),
+      BasicPriceUsd:Number(FormInput.BasicPriceUsd),
+      BasicComputeUsd:Number(FormInput.BasicComputeUsd||0),
+      BasicDays:Number(FormInput.BasicDays),
+      StandardPriceUsd:Number(FormInput.StandardPriceUsd),
+      StandardComputeUsd:Number(FormInput.StandardComputeUsd||0),
+      StandardDays:Number(FormInput.StandardDays),
+      PremiumPriceUsd:Number(FormInput.PremiumPriceUsd),
+      PremiumComputeUsd:Number(FormInput.PremiumComputeUsd||0),
+      PremiumDays:Number(FormInput.PremiumDays)
+    };
 
-            <label htmlFor="">Category</label>
-            <select name="category" onChange={handleFormCange}>
-              <option value=''>Category</option>
-              {
-                cards.map((item) => (
-                  <option key={item.id} value={item.slug}>{item.slug[0].toUpperCase() + item.slug.slice(1)}</option>
-                ))
-              }
-            </select>
+    if(Payload.BasicPriceUsd<50||Payload.StandardPriceUsd<100||Payload.PremiumPriceUsd<200){
+      toast.error("Minimum tier labor prices: Basic $50, Standard $100, Premium $200.");
+      return;
+    }
 
-            <div className="images">
-              <div className="imagesInputs">
-                <label htmlFor="">Cover Image</label>
-                <input type="file" accept='image/*' onChange={(event) => setCoverImage(event.target.files[0])} />
-                <br />
-                <label htmlFor="">Upload Images</label>
-                <input type="file" accept='image/*' multiple onChange={(event) => setGigImages(event.target.files)} />
-              </div>
-              <button disabled={!!disabled} onClick={handleImageUploads}>{uploading ? 'uploading' : disabled ? 'Uploaded' : 'upload'}</button>
-            </div>
+    CreateMutation.mutate(Payload);
+  };
 
-            <label htmlFor="">Description</label>
-            <textarea name='description' cols="30" rows="16" placeholder='Brief descriptions to introduce your service to customers' onChange={handleFormCange}></textarea>
-            <button onClick={handleFormSubmit}>Create</button>
-          </div>
-
-          <div className="right">
-            <label htmlFor="">Service Title</label>
-            <input type="text" name='shortTitle' placeholder='e.g. One-page web design' onChange={handleFormCange} />
-
-            <label htmlFor="">Short Description</label>
-            <textarea name='shortDesc' cols="30" rows="10" placeholder='Short description of your service' onChange={handleFormCange}></textarea>
-
-            <label htmlFor="">Delivery Time (e.g. 3 days)</label>
-            <input type="number" name='deliveryTime' min='1' onChange={handleFormCange} />
-
-            <label htmlFor="">Revision Number</label>
-            <input type="number" name='revisionNumber' min='1' onChange={handleFormCange} />
-
-            <label htmlFor="">Add Feature</label>
-            <form className='add' onSubmit={handleFormFeature}>
-              <input type="text" placeholder='e.g. page design' onChange={handleFormCange} />
-              <button type='submit'>Add</button>
-            </form>
-            <div className="addedFeatures">
-              {
-                state.features?.map((feature) => (
-                  <div key={feature} className="item">
-                    <button onClick={() => dispatch({ type: 'REMOVE_FEATURE', payload: feature })}>{feature}
-                      <span>X</span>
-                    </button>
-                  </div>
-                ))
-              }
-            </div>
-            <label htmlFor="">Price</label>
-            <input name='price' type="number" min='1' onChange={handleFormCange} />
-          </div>
+  if(!User?.IsPouncer){
+    return(
+      <div className="publish-claw-page">
+        <div className="card-surface" style={{padding:"32px"}}>
+          <h1>Pouncer Mode Required</h1>
+          <p style={{color:"var(--text-secondary)",marginTop:"6px"}}>
+            Activate your Pouncer profile from the top navigation bar before publishing AI Claws.
+          </p>
         </div>
       </div>
-    </div>
-  )
-}
+    );
+  }
 
-export default Add
+  return(
+    <div className="publish-claw-page">
+      <div className="page-header">
+        <h1>Publish a New AI Claw</h1>
+        <p>Define your technical deliverables and configure transparent 3-tier labor and GPU compute pricing.</p>
+      </div>
+
+      <form className="studio-grid" onSubmit={HandleSubmit}>
+        <div className="card-surface scope-card">
+          <h2>Technical Scope &amp; Taxonomy</h2>
+
+          <div className="field-group">
+            <label htmlFor="Title">Claw Title (min 8 chars)</label>
+            <input
+              id="Title"
+              name="Title"
+              type="text"
+              className="input-control"
+              placeholder="e.g., Production Multi-Agent RAG Pipeline with Evaluation Harness"
+              value={FormInput.Title}
+              onChange={HandleChange}
+            />
+          </div>
+
+          <div className="two-col">
+            <div className="field-group">
+              <label htmlFor="DomainFilter">AI Domain</label>
+              <select
+                id="DomainFilter"
+                className="input-control"
+                value={SelectedDomainId}
+                onChange={(E)=>{
+                  SetSelectedDomainId(E.target.value);
+                  SetFormInput((Prev)=>({...Prev,SpecialtyId:""}));
+                }}
+              >
+                <option value="">All Domains</option>
+                {Domains.map((D)=>(
+                  <option key={D.DomainId} value={D.DomainId}>{D.DomainName}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label htmlFor="SpecialtyId">AI Specialty (Required)</label>
+              <select id="SpecialtyId" name="SpecialtyId" className="input-control" value={FormInput.SpecialtyId} onChange={HandleChange}>
+                <option value="">Select Specialty...</option>
+                {FilteredSpecialties.map((S)=>(
+                  <option key={S.SpecialtyId} value={S.SpecialtyId}>{S.SpecialtyName}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="field-group">
+            <label htmlFor="Summary">Architecture, Deliverables &amp; Handoff Criteria (min 15 chars)</label>
+            <textarea
+              id="Summary"
+              name="Summary"
+              rows="12"
+              className="input-control"
+              placeholder="Detail your model architecture, supported datasets, Docker/API deployment targets, and benchmark guarantees..."
+              value={FormInput.Summary}
+              onChange={HandleChange}
+            ></textarea>
+          </div>
+
+          <button type="submit" className="btn-primary" style={{padding:"13px",fontSize:"15px"}} disabled={CreateMutation.isPending}>
+            {CreateMutation.isPending?"Publishing Claw...":"Publish Claw to Marketplace"}
+          </button>
+        </div>
+
+        <div className="tiers-stack">
+          <div className="card-surface tier-box">
+            <div className="tier-header">
+              <h3>Basic Tier</h3>
+              <span>MIN LABOR $50</span>
+            </div>
+            <div className="tier-inputs">
+              <div>
+                <label>Labor ($)</label>
+                <input name="BasicPriceUsd" type="number" min={50} className="input-control" value={FormInput.BasicPriceUsd} onChange={HandleChange} />
+              </div>
+              <div>
+                <label>Compute ($)</label>
+                <input name="BasicComputeUsd" type="number" min={0} className="input-control" value={FormInput.BasicComputeUsd} onChange={HandleChange} />
+              </div>
+              <div>
+                <label>Days (1–90)</label>
+                <input name="BasicDays" type="number" min={1} max={90} className="input-control" value={FormInput.BasicDays} onChange={HandleChange} />
+              </div>
+            </div>
+          </div>
+
+          <div className="card-surface tier-box" style={{borderColor:"var(--brand-emerald)"}}>
+            <div className="tier-header">
+              <h3>Standard Tier <span className="badge-emerald" style={{marginLeft:"6px"}}>POPULAR</span></h3>
+              <span>MIN LABOR $100</span>
+            </div>
+            <div className="tier-inputs">
+              <div>
+                <label>Labor ($)</label>
+                <input name="StandardPriceUsd" type="number" min={100} className="input-control" value={FormInput.StandardPriceUsd} onChange={HandleChange} />
+              </div>
+              <div>
+                <label>Compute ($)</label>
+                <input name="StandardComputeUsd" type="number" min={0} className="input-control" value={FormInput.StandardComputeUsd} onChange={HandleChange} />
+              </div>
+              <div>
+                <label>Days (1–120)</label>
+                <input name="StandardDays" type="number" min={1} max={120} className="input-control" value={FormInput.StandardDays} onChange={HandleChange} />
+              </div>
+            </div>
+          </div>
+
+          <div className="card-surface tier-box">
+            <div className="tier-header">
+              <h3>Premium Tier</h3>
+              <span>MIN LABOR $200</span>
+            </div>
+            <div className="tier-inputs">
+              <div>
+                <label>Labor ($)</label>
+                <input name="PremiumPriceUsd" type="number" min={200} className="input-control" value={FormInput.PremiumPriceUsd} onChange={HandleChange} />
+              </div>
+              <div>
+                <label>Compute ($)</label>
+                <input name="PremiumComputeUsd" type="number" min={0} className="input-control" value={FormInput.PremiumComputeUsd} onChange={HandleChange} />
+              </div>
+              <div>
+                <label>Days (1–180)</label>
+                <input name="PremiumDays" type="number" min={1} max={180} className="input-control" value={FormInput.PremiumDays} onChange={HandleChange} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default Add;

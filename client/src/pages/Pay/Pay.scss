@@ -1,13 +1,141 @@
-.pay {
-    width: 600px;
-    height: 400px;
-    margin: auto;
+.escrow-pay-page {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
 
-    h2 {
-        margin: 20px 0 40px 0;
+  .checkout-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .checkout-header {
+      h1 {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+
+      p {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
     }
 
-    @media screen and (max-width: 900px) {
-        width: 90%;
+    .summary-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        span {
+          color: var(--text-secondary);
+        }
+
+        strong {
+          color: var(--text-primary);
+        }
+
+        &.total {
+          border-top: 1px solid var(--border-subtle);
+          padding-top: 12px;
+          margin-top: 4px;
+
+          span {
+            font-weight: 700;
+            color: var(--text-primary);
+          }
+
+          strong {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-emerald-text);
+          }
+        }
+      }
     }
+
+    .milestones-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      h4 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .milestone-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        background: #fcfcfd;
+        border: 1px solid var(--border-subtle);
+      }
+    }
+
+    .payment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .form-label {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .method-option {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 13px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.15s ease;
+
+        &.selected {
+          border: 2px solid var(--brand-emerald);
+          background: var(--brand-emerald-soft);
+        }
+
+        .option-left {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          input {
+            accent-color: var(--brand-emerald);
+          }
+        }
+
+        .wallet-tag {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          font-weight: 700;
+          color: var(--brand-emerald-text);
+        }
+      }
+    }
+  }
 }

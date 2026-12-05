@@ -1,92 +1,119 @@
-import moment from 'moment';
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useQueryClient, useMutation, useQuery } from '@tanstack/react-query';
-import { axiosFetch } from '../../utils';
-import { useRecoilValue } from 'recoil';
-import { userState } from '../../atoms';
-import { Loader } from '../../components';
-import './Messages.scss';
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { useRecoilValue } from "recoil";
+import toast from "react-hot-toast";
+import { userState } from "../../atoms";
+import { Loader } from "../../components";
+import { axiosFetch } from "../../utils";
+import "./Messages.scss";
 
-const Messages = () => {
-  const user = useRecoilValue(userState);
-  const queryClient = useQueryClient();
+const Messages=()=>{
+  const User=useRecoilValue(userState);
+  const Navigate=useNavigate();
+  const [ContextType,SetContextType]=useState("direct");
+  const [ContextId,SetContextId]=useState("");
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  useEffect(()=>{
+    window.scrollTo(0,0);
+  },[]);
 
-  const { isLoading, error, data } = useQuery({
-    queryKey: ['conversations'],
-    queryFn: () =>
-      axiosFetch.get('/conversations')
-        .then(({ data }) => {
-          return data;
-        })
-        .catch(({ response }) => {
-          console.log(response);
-        })
-  })
+  const {isLoading,error,data:Engagements=[]}=useQuery({
+    queryKey:["engagements"],
+    queryFn:async()=>{
+      const Res=await axiosFetch.get("/engagements");
+      return Res.data.Engagements||[];
+    }
+  });
 
-  const mutation = useMutation({
-    mutationFn: (id) =>
-      axiosFetch.patch(`/conversations/${id}`)
-    ,
-    onSuccess: () =>
-      queryClient.invalidateQueries(['conversations'])
-  })
+  const HandleOpenThread=(Event)=>{
+    Event.preventDefault();
+    const ParsedId=Number(ContextId);
+    if(!Number.isInteger(ParsedId)||ParsedId<=0){
+      toast.error("Enter a valid numeric ID.");
+      return;
+    }
+    Navigate(`/message/${ParsedId}?context=${ContextType}`);
+  };
 
-  const handleMessageRead = (id) => {
-    mutation.mutate(id);
-  }
-
-  return (
-    <div className='messages'>
+  return(
+    <div className="messages">
       <div className="container">
-        <div className="title">
-          <h1>Messages</h1>
+        <div className="title" style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"12px"}}>
+          <h1>Messages &amp; Threads</h1>
+
+          <form onSubmit={HandleOpenThread} style={{display:"flex",gap:"8px",alignItems:"center"}}>
+            <select
+              value={ContextType}
+              onChange={(E)=>SetContextType(E.target.value)}
+              style={{padding:"9px 10px",borderRadius:"6px",border:"1px solid #cbd5e1"}}
+            >
+              <option value="direct">Direct (User ID)</option>
+              <option value="engagement">Engagement ID</option>
+              <option value="project">Project / Hunt ID</option>
+            </select>
+            <input
+              type="number"
+              min={1}
+              placeholder="Enter ID..."
+              value={ContextId}
+              onChange={(E)=>SetContextId(E.target.value)}
+              style={{padding:"9px 10px",borderRadius:"6px",border:"1px solid #cbd5e1",width:"130px"}}
+            />
+            <button type="submit">Open Chat</button>
+          </form>
         </div>
-        {
-          isLoading
-            ? <div className='loader'> <Loader /> </div>
-            : error
-              ? 'Something went wrong!'
-              : <table>
-                <thead>
-                  <tr>
-                    <th>{user.isSeller ? 'Buyer' : 'Seller'}</th>
-                    <th>Last Message</th>
-                    <th>Date</th>
-                    <th>Action</th>
+
+        {isLoading?(
+          <div className="loader"><Loader /></div>
+        ):error?(
+          <p>{error.CleanMessage||"Failed to load engagement threads."}</p>
+        ):Engagements.length===0?(
+          <p>No active engagement threads yet. Use the selector above to start a direct or project thread by ID.</p>
+        ):(
+          <table>
+            <thead>
+              <tr>
+                <th>Engagement</th>
+                <th>Counterparty</th>
+                <th>Context</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Engagements.map((Eng)=>{
+                const IsClientRole=Eng.ClientId===User?.UserId;
+                const Counterparty=IsClientRole
+                  ?(Eng.PouncerName||`Pouncer #${Eng.PouncerId}`)
+                  :(Eng.ClientName||`Client #${Eng.ClientId}`);
+                const Title=Eng.Title||Eng.ClawTitle||Eng.ProjectTitle||`Engagement #${Eng.EngagementId}`;
+                const Status=String(Eng.EscrowStatus||Eng.EngagementStatus||Eng.Status||"active");
+
+                return(
+                  <tr key={Eng.EngagementId}>
+                    <td>
+                      <Link className="link" to={`/message/${Eng.EngagementId}?context=engagement`}>
+                        <strong>#{Eng.EngagementId}</strong> — {Title}
+                      </Link>
+                    </td>
+                    <td>{Counterparty}</td>
+                    <td>Engagement Room</td>
+                    <td style={{textTransform:"capitalize"}}>{Status.replace(/_/g," ")}</td>
+                    <td>
+                      <Link className="link" to={`/message/${Eng.EngagementId}?context=engagement`}>
+                        <button type="button">Open Thread</button>
+                      </Link>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {
-                    data.map((conv) => (
-                      <tr key={conv._id} className={((user.isSeller && !conv.readBySeller) || (!user.isSeller && !conv.readByBuyer)) &&
-                        "active" || ''}>
-                        <td>{user.isSeller ? conv.buyerID.username : conv.sellerID.username}</td>
-                        <td>
-                          <Link className='link' to={`/message/${conv.conversationID}`}>
-                            {conv?.lastMessage?.slice(0, 100)}...
-                          </Link>
-                        </td>
-                        <td>{moment(conv.updatedAt).fromNow()}</td>
-                        <td>
-                          {
-                            ((user.isSeller && !conv.readBySeller) || (!user.isSeller && !conv.readByBuyer)) &&
-                            (<button onClick={() => handleMessageRead(conv.conversationID)}>Mark as read</button>)
-                          }
-                        </td>
-                      </tr>
-                    ))
-                  }
-                </tbody>
-              </table>
-        }
+                );
+              })}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Messages
+export default Messages;
