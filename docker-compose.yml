@@ -1,0 +1,30 @@
+name: pouncers-v2
+services:
+ mssql:
+  image: mcr.microsoft.com/mssql/server:2022-latest
+  container_name: PouncersV2Mssql
+  environment:
+   ACCEPT_EULA: "Y"
+   MSSQL_PID: "Developer"
+   MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+   MSSQL_MEMORY_LIMIT_MB: "2048"
+  ports:
+   - "1435:1433"
+  volumes:
+   - MssqlVaultV2:/var/opt/mssql
+  restart: unless-stopped
+ mongo:
+  image: mongo:7.0
+  container_name: PouncersV2Mongo
+  environment:
+   MONGO_INITDB_ROOT_USERNAME: "${MONGO_ROOT_USER}"
+   MONGO_INITDB_ROOT_PASSWORD: "${MONGO_ROOT_PASS}"
+   MONGO_INITDB_DATABASE: "pouncers"
+  ports:
+   - "27018:27017"
+  volumes:
+   - MongoVaultV2:/data/db
+  restart: unless-stopped
+volumes:
+ MssqlVaultV2:
+ MongoVaultV2:
