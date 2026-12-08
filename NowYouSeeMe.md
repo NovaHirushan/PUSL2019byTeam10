@@ -221,6 +221,7 @@ In the spirit of full transparency, here's every AI tool that touched this proje
 +**Finding a base repo**: `Gemini Hydrogen`<br>
 +**Sample data & content drafting**: `MS Copilot`, for first drafts of the seed data & UI text. <br>
 +**Spelling fixes**: `GitHub Copilot`, to correct spelling mistakes in the drafted text (Post-development stage) <br>
++**Final code clean-up**: `GitHub Copilot`, to remove commented parts in every file. (Post-development stage) <br>
 
 The domain, the business rules, the db design decisions & every final call are mine & no use of AI beyond above mentioned areas. :D <br>
 
