@@ -213,7 +213,7 @@ Non-Technical <br>
 +**Color palette & design theme adopted from McKinsey & Company (https://www.mckinsey.com/)** *(referred: Winter 2025)* <br><br>
 
 ## Links
-+**Term Project Guidebook**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQqkXAm5elG_R593HWzKFuYCEgUDaDTBWB5ljZR8bU18vuUMDw
++**Term Project Guidebook**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQqkXAm5elG_R593HWzKFuYCEgUDaDTBWB5ljZR8bU18vuUMDw <br>
 +**Demo Video**:
 
 ## Further Clarifications
