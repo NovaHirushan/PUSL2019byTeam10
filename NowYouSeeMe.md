@@ -200,7 +200,7 @@ Open-Source Stack <br>
 +**Docker (https://www.docker.com/)** <br>
 +**Every other library is listed with its version in `client/package.json` & `server/package.json`** <br><br>
 
-###Course & Knowledge <br>
+### Course & Knowledge <br>
 Technical <br>
 +**W3Schools (https://www.w3schools.com/)** for HTML, CSS, JS & SQL *(referred: 2017-2019)* <br>
 +**GeeksforGeeks (https://www.geeksforgeeks.org/)** for core theory: Normalization, EER mapping, indexing & transactions *(referred: 2018)* <br>
