@@ -1,4 +1,4 @@
-# Yooo, World! Welcome to Pouncers.com, the PUSL2019 Term Project by Team 10 (NSBM+PlymUni'28)
+# Yooo, World! Welcome to the 'Pouncers.com': PUSL2019 Term Project by the Team 10 (NSBM+PlymUni'28)
 
 Pouncers.com is a marketplace built for one kind of work: AI. Clients hire **Pouncers** (independent AI engineers) in 2 ways: <br>
 +**Claws**: Ready-made AI services, sold as Basic, Standard & Premium packages. <br>
