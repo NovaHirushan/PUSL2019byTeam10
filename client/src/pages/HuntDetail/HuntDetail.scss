@@ -1,0 +1,54 @@
+@use "../../styles/Tokens" as *;
+.HuntDetail {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: $Space5 $Space3 $Space6;
+  display: flex;
+  flex-direction: column;
+  gap: $Space3;
+  color: $Ink;
+  font-family: $FontSans;
+  font-size: $SizeSm;
+  h1 { font-size: $SizeXl; font-weight: 600; margin: 0; line-height: 1.2; }
+  h2 { font-size: $SizeLg; font-weight: 600; margin: 0; }
+  h3 { font-size: $SizeMd; font-weight: 600; margin: 0; }
+  p { margin: 0; }
+  .BackLink { color: $Accent; text-decoration: none; font-weight: 500; transition: color $Motion; &:hover { text-decoration: underline; } }
+  .HuntStack { display: flex; flex-direction: column; gap: $Space2; &.Tight { gap: $Space1; } }
+  .HuntGrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: $Space3; align-items: start; }
+  .Badges, .PersonMeta, .Actions { display: flex; flex-wrap: wrap; align-items: center; gap: $Space1; }
+  .Badge { text-transform: capitalize; }
+  .Actions { justify-content: flex-end; }
+  .Person { display: flex; align-items: center; gap: $Space1; color: $InkSoft; strong { color: $Ink; font-weight: 600; } }
+  .Muted { color: $InkSoft; font-size: $SizeXs; }
+  .Prose { white-space: pre-line; line-height: 1.6; }
+  .Alert { border: 1px solid $Hairline; border-radius: $RadiusControl; padding: $Space1 $Space2; background: rgba($Danger, 0.08); color: $Danger; }
+  .Hint { font-size: $SizeXs; color: $InkSoft; align-self: flex-end; }
+  .TextArea { height: auto; min-height: 120px; padding: $Space1 12px; resize: vertical; font-family: inherit; line-height: 1.5; }
+  .FormRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $Space2; }
+  .Terms {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $Space2;
+    margin: 0;
+    dt { font-size: $SizeXs; color: $InkSoft; }
+    dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-transform: capitalize; }
+    &.Column { grid-template-columns: 1fr; gap: 0; > div { display: flex; justify-content: space-between; gap: $Space2; padding: $Space1 0; border-bottom: 1px solid $Hairline; &:last-child { border-bottom: 0; } } }
+  }
+  .ReqList, .FileList { list-style: none; margin: 0; padding: 0; }
+  .ReqList li, .FileList li { display: flex; justify-content: space-between; align-items: center; gap: $Space2; padding: 12px 0; border-bottom: 1px solid $Hairline; &:last-child { border-bottom: 0; } }
+  .ReqMeta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .ProposalHead { display: flex; justify-content: space-between; align-items: flex-start; gap: $Space2; }
+  .Skeleton { height: $SizeSm; width: 100%; }
+  .SkTitle { height: $SizeXl; width: 70%; }
+  .SkBlock { height: 96px; }
+  .BtnPrimary:active:not(:disabled), .BtnSecondary:active:not(:disabled), .BtnText:active:not(:disabled) { transform: $Press; }
+  .BtnPrimary, .BtnSecondary, .BtnText { transition: background $Motion, border-color $Motion, color $Motion, opacity $Motion, transform $Motion; text-decoration: none; display: inline-flex; align-items: center; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+}
+@media (max-width: 860px) {
+  .HuntDetail { padding: $Space4 $Space2 $Space5; .HuntGrid, .FormRow { grid-template-columns: 1fr; } .Terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .HuntDetail * { transition: none !important; transform: none !important; }
+}

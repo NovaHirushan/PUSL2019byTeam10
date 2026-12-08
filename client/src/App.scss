@@ -1,0 +1,218 @@
+@use "./styles/Tokens" as *;
+h1 { font-size: $SizeXl; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h2 { font-size: $SizeLg; font-weight: 600; line-height: 1.3; }
+h3 { font-size: $SizeMd; font-weight: 600; line-height: 1.4; }
+small, .Caption { font-size: $SizeXs; color: $InkSoft; }
+.PageShell { max-width: 1120px; margin: 0 auto; padding: $Space5 $Space3 $Space6; }
+.AppLayout { min-height: 100vh; display: flex; flex-direction: column; background: $Surface; color: $Ink; }
+.AppMain { flex: 1; width: 100%; }
+a.BtnPrimary, a.BtnSecondary { text-decoration: none; }
+%BtnBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $Space1;
+  height: 36px;
+  padding: 0 $Space2;
+  border-radius: $RadiusControl;
+  border: 1px solid transparent;
+  font-family: $FontSans;
+  font-size: $SizeSm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color $Motion, border-color $Motion, color $Motion, opacity $Motion, transform $Motion, box-shadow $Motion;
+  &:active:not(:disabled) { transform: $Press; box-shadow: none; }
+  &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+.BtnPrimary {
+  @extend %BtnBase;
+  background: $Accent;
+  color: $Surface;
+  &:hover:not(:disabled) { transform: translateY(-1px); box-shadow: $ShadowPopover; }
+}
+.BtnSecondary {
+  @extend %BtnBase;
+  background: $Surface;
+  border-color: $Hairline;
+  color: $Ink;
+  &:hover:not(:disabled) { background: $SurfaceAlt; border-color: $Ink; transform: translateY(-1px); box-shadow: $ShadowPopover; }
+}
+.BtnText {
+  @extend %BtnBase;
+  background: transparent;
+  color: $Accent;
+  padding: 0 $Space1;
+  position: relative;
+  &::after { content: ""; position: absolute; left: $Space1; right: $Space1; bottom: 7px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform $Motion; }
+  &:hover:not(:disabled)::after { transform: scaleX(1); }
+}
+.Card {
+  background: $Surface;
+  border: 1px solid $Hairline;
+  border-radius: $RadiusCard;
+  padding: $Space3;
+  transition: border-color $MotionCard, box-shadow $MotionCard, transform $MotionCard;
+}
+a.Card:hover, .Card.Lift:hover { border-color: $InkSoft; box-shadow: $ShadowLift; transform: $Lift; }
+a.Card:focus-visible { outline: none; border-color: $Accent; box-shadow: $ShadowLift, $Ring; transform: $Lift; }
+%FieldBase {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $RadiusField;
+  border: 1px solid $Hairline;
+  background: $Surface;
+  color: $Ink;
+  font-family: $FontSans;
+  font-size: $SizeSm;
+  outline: none;
+  transition: border-color $Motion, box-shadow $Motion, background-color $Motion;
+  &:hover:not(:disabled):not(:focus) { border-color: $InkSoft; }
+  &:focus { border-color: $Accent; box-shadow: $Ring; }
+  &:disabled { background: $SurfaceAlt; color: $InkSoft; }
+  &::placeholder { color: $InkSoft; }
+}
+.Input { @extend %FieldBase; }
+textarea.Input { height: auto; min-height: 96px; padding: $Space1 12px; line-height: 1.5; }
+.Select, select:where(:not([multiple]):not([size])) {
+  @extend %FieldBase;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: $Space4;
+  background-color: $Surface;
+  background-image: $Chevron;
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+  &:disabled { cursor: not-allowed; background-color: $SurfaceAlt; }
+  &::-ms-expand { display: none; }
+}
+select:where([multiple], [size]) { border-radius: $RadiusField; border: 1px solid $Hairline; padding: 4px; font-family: $FontSans; font-size: $SizeSm; color: $Ink; outline: none; transition: border-color $Motion, box-shadow $Motion; &:focus { border-color: $Accent; box-shadow: $Ring; } }
+select option { font-family: $FontSans; color: $Ink; background: $Surface; }
+input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="url"], input[type="tel"], textarea { border-radius: $RadiusField; }
+input[type="file"] { border-radius: $RadiusField; font-family: $FontSans; font-size: $SizeSm; color: $InkSoft; }
+input[type="file"]::file-selector-button { margin-right: 12px; height: 32px; padding: 0 12px; border: 1px solid $Hairline; border-radius: $RadiusControl; background: $Surface; color: $Ink; font-family: $FontSans; font-size: $SizeSm; cursor: pointer; transition: border-color $Motion, background-color $Motion; }
+input[type="file"]::file-selector-button:hover { border-color: $InkSoft; background: $SurfaceAlt; }
+.Field { display: flex; flex-direction: column; gap: 6px; }
+.Field > label { font-size: $SizeXs; font-weight: 500; color: $InkSoft; }
+.Field .Error { font-size: $SizeXs; color: $Danger; }
+.Badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 $Space1;
+  border-radius: 6px;
+  font-size: $SizeXs;
+  font-weight: 500;
+  white-space: nowrap;
+  background: $SurfaceAlt;
+  color: $InkSoft;
+}
+.Badge.Info { background: rgba($Accent, 0.08); color: $Accent; }
+.Badge.Success { background: rgba($Success, 0.1); color: $Success; }
+.Badge.Warning { background: rgba($Warning, 0.1); color: $Warning; }
+.Badge.Danger { background: rgba($Danger, 0.08); color: $Danger; }
+.Table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $SizeSm;
+  th { text-align: left; font-size: $SizeXs; font-weight: 500; color: $InkSoft; padding: 12px $Space2; border-bottom: 1px solid $Hairline; }
+  td { padding: 12px $Space2; border-bottom: 1px solid $Hairline; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .Num { text-align: right; font-variant-numeric: tabular-nums; }
+}
+.EmptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $Space1;
+  padding: $Space6 $Space3;
+  color: $InkSoft;
+  h3 { color: $Ink; }
+  p { max-width: 360px; }
+  .BtnPrimary, .BtnSecondary { margin-top: $Space2; }
+}
+.Skeleton { display: block; background: $SurfaceAlt; border-radius: $RadiusControl; min-height: $SizeSm; }
+.Popover, .Menu, .Dropdown, [role="menu"], [role="listbox"]:not(select) { background: $Surface; border: 1px solid $Hairline; border-radius: $RadiusMenu; box-shadow: $ShadowMenu; overflow: hidden; animation: PopoverIn $Motion both; }
+.Alert { display: flex; justify-content: space-between; align-items: center; gap: $Space2; padding: 12px $Space2; border: 1px solid $Hairline; border-radius: $RadiusControl; font-size: $SizeSm; background: rgba($Danger, 0.08); color: $Danger; }
+.Alert.Info { background: rgba($Accent, 0.08); color: $Accent; }
+.Alert.Success { background: rgba($Success, 0.1); color: $Success; }
+.Alert.Warning { background: rgba($Warning, 0.1); color: $Warning; }
+@keyframes PopoverIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.PageLoader {
+  position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  .Curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: $Surface; transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1) 120ms; }
+  .Curtain.Left { left: 0; border-right: 1px solid transparent; }
+  .Curtain.Right { right: 0; border-left: 1px solid transparent; }
+  .PageLoaderMark { position: relative; display: flex; flex-direction: column; align-items: center; gap: $Space3; transition: opacity $Motion; }
+  img { display: block; height: 96px; width: auto; }
+  &.Leave { pointer-events: none; }
+  &.Leave .PageLoaderMark { opacity: 0; }
+  &.Leave .Curtain.Left { transform: translateX(-100%); border-right-color: $Hairline; }
+  &.Leave .Curtain.Right { transform: translateX(100%); border-left-color: $Hairline; }
+}
+.PageLoaderSpinner { display: block; width: 28px; height: 28px; border: 2px solid $Hairline; border-top-color: $Accent; border-radius: 50%; animation: LoaderSpin 900ms linear infinite; }
+@keyframes LoaderSpin { to { transform: rotate(360deg); } }
+.BackToTop {
+  position: fixed;
+  right: $Space3;
+  bottom: $Space3;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid $Hairline;
+  background: $Surface;
+  color: $Ink;
+  box-shadow: $ShadowPopover;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY($Space1);
+  transition: opacity $Motion, transform $Motion, border-color $Motion, background-color $Motion, visibility 0s linear 200ms;
+  &.Visible { opacity: 1; visibility: visible; transform: none; transition: opacity $Motion, transform $Motion, border-color $Motion, background-color $Motion, visibility 0s; }
+  &:hover { border-color: $InkSoft; background: $SurfaceAlt; }
+  &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; }
+  &.Visible:active { transform: $Press; }
+}
+.PasswordField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  .Input { padding-right: 64px; }
+  input::-ms-reveal, input::-ms-clear { display: none; }
+}
+.PasswordToggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+  padding: 0 $Space1;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: $Accent;
+  font-family: $FontSans;
+  font-size: $SizeXs;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color $Motion;
+  &:hover:not(:disabled) { background: rgba($Accent, 0.08); }
+  &:focus-visible { outline: 2px solid $Accent; outline-offset: 0; }
+  &:disabled { color: $InkSoft; cursor: not-allowed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  .BtnPrimary:active, .BtnSecondary:active, .BtnText:active, .BtnPrimary:hover, .BtnSecondary:hover, .Card:hover, .Card:focus-visible, .Lift:hover { transform: none !important; }
+  .BackToTop, .BackToTop.Visible, .BackToTop.Visible:active { transform: none; }
+  .PageLoaderSpinner { animation: none !important; }
+}

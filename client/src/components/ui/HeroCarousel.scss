@@ -1,0 +1,66 @@
+@use "../../styles/Tokens" as *;
+$Serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+$Fade: 600ms $Ease;
+$Dwell: 1.5s;
+@keyframes HeroFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.HeroCarousel {
+  position: relative; display: flex; align-items: flex-end; height: 78vh; min-height: 560px; overflow: hidden; background: $Ink; color: $Surface; font-family: $FontSans;
+  .HeroMedia { position: absolute; inset: 0; z-index: 0; }
+  .HeroPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity $Fade; }
+  .HeroPhoto.On { z-index: 2; opacity: 1; }
+  .HeroPhoto.Prior { z-index: 1; opacity: 1; transition: none; }
+  .HeroFrame { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 $Space3 $Space6; }
+  .HeroPanel {
+    display: flex; flex-direction: column; max-width: 560px; padding: $Space4; background: rgba($Ink, 0.66); border-radius: $RadiusCard;
+    @media (max-width: 600px) { padding: $Space3; }
+  }
+  .HeroCopy { display: grid; }
+  .HeroSlide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity $Fade, visibility 0s linear 600ms; }
+  .HeroSlide.On { opacity: 1; visibility: visible; transition: opacity $Fade, visibility 0s; }
+  .HeroTitle { margin: 0; font-family: $Serif; font-weight: 400; font-size: clamp(#{$SizeXl}, 5vw, #{$SizeDisplay}); line-height: 1.08; letter-spacing: -0.01em; color: $Surface; }
+  .HeroSub { margin: $Space2 0 0; font-size: $SizeMd; line-height: 1.5; color: $Surface; }
+  .HeroActions { display: flex; flex-wrap: wrap; align-items: center; gap: $Space3; margin-top: $Space3; }
+  .BtnPrimary:focus-visible { outline-color: $Surface; }
+  .HeroLink {
+    color: $Surface; font-size: $SizeSm; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: opacity $Motion;
+    &:hover { opacity: 0.82; }
+    &:focus-visible { outline: 2px solid $Surface; outline-offset: 4px; border-radius: 4px; }
+  }
+  .HeroControls { order: 2; display: flex; align-items: center; gap: $Space1; margin-top: $Space3; }
+  .HeroToggle, .HeroDash { padding: 0; border: 0; background: transparent; color: $Surface; cursor: pointer; }
+  .HeroToggle {
+    display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: -5px; border-radius: 4px; opacity: 0.82; transition: opacity $Motion;
+    &:hover { opacity: 1; }
+  }
+  .HeroDashes { display: flex; gap: 6px; }
+  .HeroDash {
+    position: relative; width: 32px; height: 24px;
+    &::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba($Surface, 0.36); transition: background-color $Motion; }
+    &:hover::before { background: rgba($Surface, 0.6); }
+  }
+  .HeroFill { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: $Surface; transform-origin: left center; animation: HeroFill $Dwell linear forwards; }
+  &.Paused .HeroFill { animation-play-state: paused; }
+  &.Still .HeroFill { animation: none; }
+  .HeroToggle:focus-visible, .HeroDash:focus-visible { outline: 2px solid $Surface; outline-offset: 2px; border-radius: 4px; }
+  .HeroNav {
+    position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid $Hairline; border-radius: 50%; background: $Surface; color: $Ink; box-shadow: $ShadowPopover; cursor: pointer;
+    opacity: 0; transition: opacity $Motion, border-color $Motion, background-color $Motion, color $Motion;
+    &:hover { border-color: $Ink; background: $Ink; color: $Surface; }
+    &:active { transform: translateY(-50%) $Press; }
+    &:focus-visible { outline: 2px solid $Surface; outline-offset: 2px; }
+  }
+  .Prev { left: $Space3; }
+  .Next { right: $Space3; }
+  &:hover .HeroNav, .HeroNav:focus-visible { opacity: 1; }
+  @media (hover: none), (pointer: coarse) { .HeroNav { display: none; } }
+  @media (max-width: 600px) { .HeroNav, .HeroNav:active { top: $Space3; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .HeroCarousel .HeroPhoto, .HeroCarousel .HeroSlide, .HeroCarousel .HeroSlide.On { transition: none; }
+  .HeroCarousel .HeroNav:active { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .HeroCarousel .HeroNav:active { transform: none; }
+}

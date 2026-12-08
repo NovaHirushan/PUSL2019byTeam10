@@ -1,0 +1,30 @@
+@use "../../styles/Tokens" as *;
+
+.ClawCatalog {
+  max-width: 1120px; margin: 0 auto; padding: $Space5 $Space3 $Space6; color: $Ink; font-family: $FontSans;
+  h1, p { margin: 0; }
+  .CatalogHead {
+    display: flex; flex-direction: column; gap: $Space1; margin-bottom: $Space4;
+    p { max-width: 640px; color: $InkSoft; font-size: $SizeSm; line-height: 1.5; }
+  }
+  .FilterBar {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: $Space2; align-items: end;
+    @media (max-width: 860px) { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) { grid-template-columns: 1fr; }
+  }
+  .FilterSearch { grid-column: span 1; }
+  .PriceForm {
+    grid-column: span 2; display: flex; flex-wrap: wrap; align-items: flex-end; gap: $Space1;
+    .Field { flex: 1; min-width: 120px; }
+    @media (max-width: 560px) { grid-column: span 1; }
+  }
+  .FieldError { flex-basis: 100%; color: $Danger; font-size: $SizeXs; }
+  .ResultBar { display: flex; justify-content: space-between; align-items: center; gap: $Space2; min-height: 36px; margin: $Space3 0 $Space2; color: $InkSoft; font-size: $SizeSm; }
+  .CatalogAlert {
+    display: flex; justify-content: space-between; align-items: center; gap: $Space2; margin-bottom: $Space2; padding: 12px $Space2;
+    border: 1px solid $Hairline; border-radius: $RadiusControl; background: rgba($Danger, 0.08); color: $Danger; font-size: $SizeSm;
+  }
+  .ClawGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: $Space2; }
+  .SkeletonCard { display: flex; flex-direction: column; gap: $Space1; }
+  .LoadMore { display: flex; justify-content: center; margin-top: $Space4; }
+}

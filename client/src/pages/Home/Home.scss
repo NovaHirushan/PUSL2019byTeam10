@@ -1,0 +1,78 @@
+@use "../../styles/Tokens" as *;
+$Serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+.Home {
+  background: $Surface; color: $Ink; font-family: $FontSans;
+  h1, h2, h3, p, dl, dd, dt, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  h1, h2 { font-family: $Serif; font-weight: 400; letter-spacing: -0.01em; }
+  .HomeInner { max-width: 1120px; width: 100%; margin: 0 auto; padding-left: $Space3; padding-right: $Space3; }
+  .Alert { margin-bottom: $Space3; }
+  .TextLink { color: $Accent; font-size: $SizeSm; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  a.TextLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a.TextLink:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; border-radius: 4px; }
+  .Proof { padding: $Space5 0; border-bottom: 1px solid $Hairline; }
+  .ProofGrid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: $Space1; padding: 0 $Space3; border-left: 1px solid $Hairline; }
+    > div:first-child { padding-left: 0; border-left: 0; }
+    dd { font-family: $Serif; font-size: clamp(#{$SizeXl}, 4vw, #{$SizeDisplay}); line-height: 1; font-variant-numeric: tabular-nums lining-nums; color: $Ink; }
+    dt { color: $InkSoft; font-size: $SizeSm; }
+    @media (max-width: 760px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: $Space4;
+      > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+    }
+  }
+  .ProofSkeleton { display: block; width: 96px; height: $SizeXl; }
+  .Chapter { padding: $Space6 * 1.5 0; background: $Surface; }
+  .Chapter.Alt { background: $SurfaceAlt; }
+  .ChapterHead {
+    display: flex; align-items: baseline; justify-content: space-between; gap: $Space2; flex-wrap: wrap; margin-bottom: $Space4;
+    h2 { font-size: $SizeXl; line-height: 1.15; }
+  }
+  .DomainGrid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid $Hairline; border-left: 1px solid $Hairline;
+    > li { border-right: 1px solid $Hairline; border-bottom: 1px solid $Hairline; }
+    @media (max-width: 860px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 560px) { grid-template-columns: 1fr; }
+  }
+  .DomainCell {
+    display: flex; flex-direction: column; gap: $Space1; height: 100%; padding: $Space4; color: $Ink; text-decoration: none; transition: background-color $Motion;
+    h3 { font-size: $SizeMd; font-weight: 600; }
+    p { flex: 1; color: $InkSoft; font-size: $SizeSm; line-height: 1.55; }
+    .TextLink { margin-top: $Space1; }
+    &:hover { background: $SurfaceAlt; }
+    &:hover .TextLink { text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: -2px; }
+  }
+  .CarouselSkeleton {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: $Space3;
+    .Card { display: flex; flex-direction: column; gap: $Space1; }
+    @media (max-width: 960px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .CarouselBannerSkeleton { aspect-ratio: $BannerRatioCard; }
+  .Steps {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $Space5;
+    li { display: flex; flex-direction: column; gap: $Space1; }
+    h3 { margin-top: $Space2; font-size: $SizeMd; font-weight: 600; }
+    p { color: $InkSoft; font-size: $SizeSm; line-height: 1.6; }
+    @media (max-width: 760px) { grid-template-columns: 1fr; gap: $Space4; }
+  }
+  .StepNo { font-family: $Serif; font-size: $SizeDisplay; line-height: 1; color: rgba($InkSoft, 0.8); font-variant-numeric: lining-nums; }
+  .Split { border-top: 1px solid $Hairline; }
+  .SplitInner {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: $Space5; align-items: center;
+    @media (max-width: 860px) { grid-template-columns: 1fr; gap: $Space4; }
+  }
+  .SplitImage { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% center; border-radius: $RadiusCard; }
+  .SplitCopy {
+    display: flex; flex-direction: column; align-items: flex-start; gap: $Space2; max-width: 460px;
+    h2 { font-size: $SizeXl; line-height: 1.15; }
+    p { color: $InkSoft; font-size: $SizeMd; line-height: 1.6; }
+  }
+  .Closing { padding: $Space6 * 1.5 0; background: $Ink; }
+  .ClosingInner {
+    display: flex; align-items: center; justify-content: space-between; gap: $Space3; flex-wrap: wrap;
+    h2 { color: $Surface; font-size: $SizeXl; line-height: 1.2; }
+    .BtnPrimary:focus-visible { outline-color: $Surface; }
+  }
+}

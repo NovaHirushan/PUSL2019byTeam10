@@ -1,0 +1,52 @@
+@use "../../styles/Tokens" as *;
+
+.MyClaws {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $Space5 $Space3 $Space6;
+  display: flex;
+  flex-direction: column;
+  gap: $Space3;
+  .Head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: $Space2;
+    flex-wrap: wrap;
+    p { color: $InkSoft; font-size: $SizeSm; margin-top: $Space1; }
+  }
+  .Filters { display: flex; gap: $Space1; flex-wrap: wrap; }
+  .Chip {
+    height: 32px;
+    padding: 0 $Space2;
+    border: 1px solid $Hairline;
+    border-radius: $RadiusControl;
+    background: $Surface;
+    color: $InkSoft;
+    font-size: $SizeXs;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color $Motion, color $Motion;
+    &:hover { border-color: $InkSoft; color: $Ink; }
+    &.On { border-color: $Accent; color: $Accent; }
+  }
+  .Grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: $Space3;
+  }
+  .Tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    .Skeleton.Banner { aspect-ratio: 2 / 1; }
+    .Meta { display: flex; justify-content: space-between; align-items: center; gap: $Space1; }
+    h3 { font-size: $SizeMd; a { color: $Ink; text-decoration: none; &:hover { color: $Accent; } } }
+    .Note { font-size: $SizeXs; color: $InkSoft; }
+    .Stats { display: flex; justify-content: space-between; align-items: center; gap: $Space1; font-size: $SizeSm; margin-top: auto; }
+    .Price { color: $InkSoft; strong { color: $Ink; font-weight: 600; } }
+    .Num { font-variant-numeric: tabular-nums; }
+    .Actions { display: flex; justify-content: flex-end; align-items: center; gap: $Space2; padding-top: 12px; border-top: 1px solid $Hairline; }
+  }
+  @media (max-width: 600px) { padding: $Space3 $Space2 $Space5; }
+}

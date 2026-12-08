@@ -1,0 +1,40 @@
+@use "../../styles/Tokens" as *;
+.Carousel {
+  position: relative;
+  .CarouselTrack {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - #{$Space3 * 3}) / 4); column-gap: $Space3;
+    margin: 0; padding: 4px 0 $Space3; list-style: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    &::-webkit-scrollbar { display: none; }
+    > li { min-width: 0; scroll-snap-align: start; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 4px; border-radius: $RadiusControl; }
+    @media (max-width: 960px) { grid-auto-columns: calc((100% - #{$Space3}) / 2); }
+    @media (max-width: 560px) { grid-auto-columns: 85%; column-gap: $Space2; }
+  }
+  .CarouselNav {
+    position: absolute; top: calc(50% - #{$Space3 * 0.5}); z-index: 2; transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid $Hairline; border-radius: 50%; background: $Surface; color: $Ink; box-shadow: $ShadowPopover; cursor: pointer;
+    opacity: 0; transition: opacity $Motion, border-color $Motion, background-color $Motion, color $Motion;
+    &:hover:not(:disabled) { border-color: $Ink; background: $Ink; color: $Surface; }
+    &:active:not(:disabled) { transform: translateY(-50%) $Press; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; }
+    &:disabled { cursor: default; color: $InkSoft; }
+  }
+  .Prev { left: -22px; }
+  .Next { right: -22px; }
+  &.Near .CarouselNav, &:focus-within .CarouselNav { opacity: 1; }
+  &.Near .CarouselNav:disabled, &:focus-within .CarouselNav:disabled { opacity: 0.4; }
+  @media (hover: none), (pointer: coarse) {
+    .CarouselNav { opacity: 1; }
+    .CarouselNav:disabled { opacity: 0.4; }
+  }
+  @media (max-width: 1180px) {
+    .Prev { left: $Space1; }
+    .Next { right: $Space1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Carousel .CarouselNav:active:not(:disabled) { transform: translateY(-50%); }
+}

@@ -1,0 +1,22 @@
+@use "../../styles/Tokens" as *;
+
+.ClawCard {
+  display: flex; flex-direction: column; gap: $Space1; height: 100%; color: $Ink; text-decoration: none; font-family: $FontSans; transition: border-color $MotionCard, box-shadow $MotionCard, transform $MotionCard;
+  &:hover { border-color: $InkSoft; box-shadow: $ShadowLift; transform: $Lift; }
+  &:focus-visible { outline: none; border-color: $Accent; box-shadow: $ShadowLift, $Ring; transform: $Lift; }
+  &:hover .ClawCardCover { border-color: $InkSoft; }
+  .ClawCardWho { display: inline-flex; align-items: center; gap: $Space1; min-width: 0; }
+  .ClawCardStats { display: flex; align-items: center; justify-content: space-between; gap: $Space1; small { color: $InkSoft; font-size: $SizeXs; } }
+  .ClawCardCover { margin-bottom: $Space1; }
+  .ClawCardMeta { display: flex; justify-content: space-between; align-items: center; gap: $Space1; }
+  .ClawCardPouncer { color: $InkSoft; font-size: $SizeXs; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ClawCardTitle {
+    margin: 0; font-size: $SizeMd; font-weight: 600; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ClawCardFoot {
+    margin-top: auto; padding-top: 12px; border-top: 1px solid $Hairline; display: flex; justify-content: space-between; align-items: baseline; gap: $Space1; font-size: $SizeSm;
+    strong { font-weight: 600; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ClawCard:hover, .ClawCard:focus-visible { transform: none; } }

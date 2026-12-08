@@ -1,0 +1,37 @@
+@use "../../styles/Tokens" as *;
+.notFound {
+  min-height: 40vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $Space5 $Space3;
+  .container {
+    display: flex;
+    gap: $Space3;
+    align-items: center;
+    h1 {
+      color: $Ink;
+      font-size: $SizeDisplay;
+      font-weight: 600;
+      @media screen and (max-width: 900px) {
+        font-size: $SizeXl;
+      }
+    }
+    .text {
+      padding-left: $Space3;
+      border-left: 1px solid $Hairline;
+      h2 {
+        color: $Ink;
+        font-size: $SizeXl;
+        font-weight: 600;
+        @media screen and (max-width: 900px) {
+          font-size: $SizeLg;
+        }
+      }
+      p {
+        padding: $Space1 0;
+        color: $InkSoft;
+      }
+    }
+  }
+}

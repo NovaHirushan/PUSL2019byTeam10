@@ -1,0 +1,32 @@
+@use "../../styles/Tokens" as *;
+
+.HuntsPage {
+  .HuntsHead { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: $Space2; margin-bottom: $Space4; }
+  .HuntsHead h1 { margin: 0; }
+  .HuntsHead p { margin: $Space1 0 0; max-width: 560px; font-size: $SizeSm; color: $InkSoft; }
+  .HuntsActions { display: flex; flex-wrap: wrap; gap: $Space1; }
+  .HuntFilters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: $Space2; padding: $Space3; margin-bottom: $Space3; background: $SurfaceAlt; border-radius: $RadiusCard; }
+  .SearchRow { display: flex; gap: $Space1; }
+  .HuntNote { margin: 0; font-size: $SizeXs; color: $InkSoft; }
+  .HuntAlert {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: $Space2; padding: $Space1 $Space2; margin-bottom: $Space3;
+    background: rgba($Danger, 0.08); border: 1px solid $Hairline; border-radius: $RadiusControl; color: $Danger; font-size: $SizeSm;
+    p { margin: 0; }
+  }
+  .HuntSummary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: $Space1; margin-bottom: $Space2; font-size: $SizeXs; color: $InkSoft; }
+  .HuntGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: $Space3; }
+  .SkeletonCard { display: flex; flex-direction: column; gap: $Space2; }
+  .SkeletonBadge { width: 72px; height: 22px; }
+  .SkeletonTitle { width: 80%; height: $SizeMd; }
+  .SkeletonLine { width: 50%; height: $SizeXs; }
+  .SkeletonFacts { width: 100%; height: $Space6; }
+  .HuntPager { display: flex; justify-content: center; align-items: center; gap: $Space2; margin-top: $Space4; font-size: $SizeSm; color: $InkSoft; }
+  @media (max-width: 880px) {
+    .HuntFilters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .SearchField { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .HuntFilters { grid-template-columns: minmax(0, 1fr); }
+    .HuntGrid { grid-template-columns: minmax(0, 1fr); }
+  }
+}

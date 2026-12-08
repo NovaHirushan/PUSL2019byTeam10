@@ -1,0 +1,43 @@
+@use "../../styles/Tokens" as *;
+.ThreadPage {
+  color: $Ink; font-family: $FontSans; display: flex; flex-direction: column; gap: $Space2;
+  .Back { align-self: flex-start; padding: 0; }
+  .ThreadHead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: $Space2; padding: $Space2 $Space3; }
+  .ThreadWho { display: flex; align-items: center; gap: $Space2; min-width: 0; }
+  .ThreadTitle { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  h1 { font-size: $SizeLg; font-weight: 600; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ThreadMeta { display: flex; align-items: center; flex-wrap: wrap; gap: $Space1; small { color: $InkSoft; font-size: $SizeXs; } }
+  .ThreadActions { display: flex; gap: $Space1; flex-wrap: wrap; }
+  .ThreadBox { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .ThreadPad { padding: $Space3; }
+  .ThreadFeed { display: flex; flex-direction: column; gap: $Space2; padding: $Space3; height: min(60vh, 620px); overflow-y: auto; background: $SurfaceAlt; }
+  .Older { align-self: center; }
+  .DayRule {
+    display: flex; align-items: center; gap: $Space2; margin: $Space1 0; color: $InkSoft; font-size: $SizeXs;
+    &::before, &::after { content: ""; flex: 1; border-top: 1px solid $Hairline; }
+  }
+  .Bubble { display: flex; gap: 12px; align-items: flex-start; max-width: 640px; }
+  .Bubble.Mine { flex-direction: row-reverse; margin-left: auto; }
+  .BubbleCol { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .Bubble.Mine .BubbleCol { align-items: flex-end; }
+  .BubbleHead { display: flex; align-items: center; gap: $Space1; font-size: $SizeXs; color: $InkSoft; strong { color: $Ink; font-weight: 500; } }
+  .BubbleText { margin: 0; padding: 12px $Space2; background: $Surface; border: 1px solid $Hairline; border-radius: $RadiusCard; font-size: $SizeSm; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .Bubble.Mine .BubbleText { background: $Accent; border-color: $Accent; color: $Surface; }
+  .BubbleText.Held, .Bubble.Mine .BubbleText.Held { background: rgba($Warning, 0.1); border-color: $Hairline; color: $Warning; font-style: italic; }
+  .Bubble.IsHeld .BubbleText:not(.Held) { background: $Surface; border-color: $Warning; color: $Ink; }
+  .BubbleFlag { font-size: $SizeXs; color: $Warning; }
+  .BubbleAvatarSk { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
+  .BubbleSk { width: 260px; height: 48px; border-radius: $RadiusCard; }
+  .EmptyState { min-height: 280px; justify-content: center; background: $SurfaceAlt; }
+  .Composer { display: flex; flex-direction: column; gap: 12px; padding: $Space2 $Space3 $Space3; border-top: 1px solid $Hairline; }
+  .Composer .Alert a { color: inherit; font-weight: 600; }
+  .Composer .Alert .BtnText { color: inherit; flex-shrink: 0; }
+  .ComposerInput { height: auto; min-height: 88px; padding: 10px 12px; line-height: 1.5; resize: vertical; }
+  .ComposerBar { display: flex; justify-content: space-between; align-items: center; gap: $Space2; small { color: $InkSoft; font-size: $SizeXs; } }
+  @media (max-width: 600px) {
+    .ThreadHead, .Composer { padding: $Space2; }
+    .ThreadFeed { padding: $Space2; height: 62vh; }
+    .Bubble { max-width: 100%; }
+    .ComposerBar small { display: none; }
+  }
+}

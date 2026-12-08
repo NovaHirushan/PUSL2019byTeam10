@@ -1,0 +1,13 @@
+@use "../../styles/Tokens" as *;
+
+.NiceTryOverlay {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: $Space3; background: rgba($Ink, 0.32); animation: NiceTryFade 180ms ease;
+  .NiceTryCard { width: 100%; max-width: 440px; padding: $Space4; background: $Surface; color: $Ink; border: 1px solid $Hairline; border-radius: $RadiusCard; box-shadow: $ShadowMenu; font-family: $FontSans; }
+  h2 { margin: 0 0 $Space1; font-family: "Iowan Old Style", Georgia, serif; font-size: $SizeLg; font-weight: 600; color: $Ink; }
+  p { margin: 0 0 $Space3; font-size: $SizeMd; line-height: 1.5; color: $Ink; }
+  button { padding: 10px $Space2; border: none; border-radius: $RadiusControl; background: $Accent; color: $Surface; font-family: $FontSans; font-size: $SizeSm; font-weight: 600; cursor: pointer; transition: opacity 150ms ease; }
+  button:hover { opacity: 0.9; }
+  button:focus-visible { outline: none; box-shadow: $Ring; }
+}
+
+@keyframes NiceTryFade { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,39 @@
+@use "../../styles/Tokens" as *;
+
+.PostHunt {
+  max-width: 800px;
+  .PostHead { display: flex; flex-direction: column; align-items: flex-start; gap: $Space1; margin-bottom: $Space4; }
+  .PostHead .BtnText { padding: 0; height: auto; }
+  .PostHead h1 { margin: 0; }
+  .PostHead p { margin: 0; max-width: 600px; font-size: $SizeSm; color: $InkSoft; }
+  .PostForm { display: flex; flex-direction: column; gap: $Space3; }
+  .PostSection { display: flex; flex-direction: column; gap: $Space2; }
+  .PostSection h2 { display: flex; align-items: baseline; gap: $Space1; margin: 0; font-size: $SizeMd; }
+  .PostGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $Space2; }
+  .Wide { grid-column: 1 / -1; }
+  .Field .Input[aria-invalid="true"], .Field .Select[aria-invalid="true"] { border-color: $Danger; }
+  .PostSkeleton { height: 36px; }
+  .PostCheck {
+    display: flex; align-items: center; gap: $Space1; font-size: $SizeSm; color: $Ink; cursor: pointer;
+    input { width: 16px; height: 16px; accent-color: $Accent; }
+    input:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; }
+  }
+  .PostFile {
+    font-family: $FontSans; font-size: $SizeSm; color: $Ink;
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; border-radius: $RadiusControl; }
+    &::file-selector-button { height: 36px; padding: 0 $Space2; margin-right: $Space2; background: $Surface; color: $Ink; border: 1px solid $Hairline; border-radius: $RadiusControl; font: 500 #{$SizeSm} $FontSans; cursor: pointer; transition: background-color $Motion; }
+    &::file-selector-button:hover { background: $SurfaceAlt; }
+  }
+  .PostFileRow { display: flex; justify-content: space-between; align-items: center; gap: $Space2; font-size: $SizeSm; color: $InkSoft; }
+  .PostAlert {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: $Space2; padding: $Space1 $Space2; margin-bottom: $Space3;
+    background: rgba($Danger, 0.08); border: 1px solid $Hairline; border-radius: $RadiusControl; color: $Danger; font-size: $SizeSm;
+    p { margin: 0; }
+  }
+  .PostForm .PostAlert { margin-bottom: 0; }
+  .PostActions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: $Space1; }
+  .PostActions .Caption { margin-right: auto; }
+  @media (max-width: 640px) {
+    .PostGrid { grid-template-columns: minmax(0, 1fr); }
+  }
+}

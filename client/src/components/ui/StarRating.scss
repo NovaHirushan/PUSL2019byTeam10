@@ -1,0 +1,9 @@
+@use "../../styles/Tokens" as *;
+
+.StarRating {
+  display: inline-flex; align-items: center; gap: 4px; font-family: $FontSans; font-size: $SizeSm; color: $Ink; white-space: nowrap; font-variant-numeric: tabular-nums;
+  .StarValue { font-weight: 600; }
+  .StarIcon { display: block; flex: none; color: $Star; }
+  .StarCount { color: $InkSoft; font-size: $SizeXs; }
+  &.Empty { color: $InkSoft; font-size: $SizeXs; }
+}

@@ -1,0 +1,38 @@
+@use "../../styles/Tokens" as *;
+
+.AdminPage {
+  max-width: 1200px; margin: $Space4 auto $Space6; padding: 0 $Space3; display: flex; flex-direction: column; gap: $Space3; color: $Ink; font-family: $FontSans;
+  h1 { margin: 0; font-size: $SizeXl; font-weight: 600; }
+  h2 { margin: 0; font-size: $SizeLg; font-weight: 600; }
+  code { font-family: $FontMono; font-size: $SizeXs; }
+}
+.AdminHead { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: $Space2; p { margin: $Space1 0 0; } }
+.AdminMuted { color: $InkSoft; font-size: $SizeXs; margin: 0; }
+.AdminDanger { color: $Danger; }
+.AdminStack { display: flex; flex-direction: column; gap: $Space3; }
+.AdminTabs { display: flex; gap: $Space3; border-bottom: 1px solid $Hairline; overflow-x: auto; }
+.AdminTab {
+  appearance: none; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: $Space1 0 12px; font: inherit; font-size: $SizeSm; font-weight: 500; color: $InkSoft; cursor: pointer; transition: color $Motion, border-color $Motion;
+  &:hover { color: $Ink; }
+  &:focus-visible { outline: none; color: $Ink; border-bottom-color: $InkSoft; }
+  &.IsActive { color: $Ink; border-bottom-color: $Accent; }
+}
+.AdminKpiGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: $Space2; }
+.AdminKpi { display: flex; flex-direction: column; align-items: flex-start; gap: $Space1; }
+.AdminKpiTitle { font-size: $SizeXs; color: $InkSoft; }
+.AdminKpiValue { font-size: $SizeLg; font-weight: 600; font-variant-numeric: tabular-nums; }
+.AdminKpiNote { font-size: $SizeXs; color: $InkSoft; font-variant-numeric: tabular-nums; }
+.AdminKpiSkeleton { height: 118px; border-radius: $RadiusCard; }
+.AdminSection { display: flex; flex-direction: column; gap: $Space2; }
+.AdminSectionHead { display: flex; justify-content: space-between; align-items: center; gap: $Space2; flex-wrap: wrap; }
+.AdminTableWrap { overflow-x: auto; margin: 0 (-$Space2); .Table td { font-variant-numeric: tabular-nums; } }
+.AdminSkeletonTable { display: flex; flex-direction: column; gap: 12px; .Skeleton { height: 36px; } }
+.AdminFormRow td { background: $SurfaceAlt; }
+.AdminInlineForm { display: flex; flex-wrap: wrap; align-items: flex-start; gap: $Space2; .BtnPrimary { margin-top: 22px; } }
+.AdminGrow { flex: 1; min-width: 240px; }
+.AdminNumInput { width: 180px; font-variant-numeric: tabular-nums; }
+.AdminActions { display: flex; flex-wrap: wrap; align-items: center; gap: $Space1; .Input { flex: 1; min-width: 200px; } }
+.AdminEnd { justify-content: flex-end; }
+.AdminFieldErr { display: block; margin-top: 6px; font-size: $SizeXs; color: $Danger; }
+.AdminSnippet { display: inline-block; max-width: 320px; white-space: pre-wrap; word-break: break-word; background: $SurfaceAlt; border-radius: 6px; padding: 2px 6px; }
+@media (prefers-reduced-motion: reduce) { .AdminTab { transition: none; } }

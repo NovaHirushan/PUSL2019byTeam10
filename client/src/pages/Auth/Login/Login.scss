@@ -1,0 +1,15 @@
+@use "../../../styles/Tokens" as *;
+.Auth {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $Space5 $Space2;
+  background: $SurfaceAlt;
+  .AuthCard { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: $Space2; padding: $Space4; }
+  .AuthLogo { display: inline-flex; align-self: flex-start; margin-bottom: $Space1; img { display: block; height: 48px; width: auto; } }
+  .AuthHead { display: flex; flex-direction: column; gap: 4px; p { font-size: $SizeSm; color: $InkSoft; } }
+  .Field .Input[aria-invalid="true"] { border-color: $Danger; }
+  .AuthSubmit { width: 100%; margin-top: $Space1; }
+  .AuthFoot { padding-top: $Space2; border-top: 1px solid $Hairline; text-align: center; font-size: $SizeSm; color: $InkSoft; a { color: $Accent; font-weight: 500; &:hover { text-decoration: underline; } } }
+}

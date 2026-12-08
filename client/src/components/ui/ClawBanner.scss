@@ -1,0 +1,11 @@
+@use "../../styles/Tokens" as *;
+
+.ClawBanner {
+  position: relative; display: block; width: 100%; overflow: hidden; background: $SurfaceAlt; border: 1px solid $Hairline; border-radius: $RadiusControl; transition: border-color $MotionCard;
+  &.Tile { aspect-ratio: $BannerRatioCard; }
+  &.Hero { aspect-ratio: $BannerRatio; border-radius: $RadiusCard; }
+  .ClawBannerArt { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ClawBannerImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity $Motion; }
+  .ClawBannerImage.Ready { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .ClawBanner .ClawBannerImage { transition: none; } }

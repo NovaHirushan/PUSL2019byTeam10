@@ -1,0 +1,47 @@
+@use "../../styles/Tokens" as *;
+$Serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+.Guide {
+  background: $Surface; color: $Ink; font-family: $FontSans;
+  h1, h2, p, ol { margin: 0; }
+  ol { padding: 0; list-style: none; }
+  h1, h2 { font-family: $Serif; font-weight: 400; letter-spacing: -0.01em; }
+  .GuideInner { max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 $Space3; }
+  .GuideHead {
+    padding: $Space6 * 1.5 0 $Space5; border-bottom: 1px solid $Hairline;
+    h1 { max-width: 760px; font-size: clamp(#{$SizeXl}, 5vw, #{$SizeDisplay}); line-height: 1.08; }
+    p { max-width: 560px; margin-top: $Space2; color: $InkSoft; font-size: $SizeMd; line-height: 1.5; }
+  }
+  .GuideBody { padding: $Space6 0; }
+  .GuideBody.Alt { background: $SurfaceAlt; border-top: 1px solid $Hairline; }
+  .GuidePoints {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $Space5;
+    li { display: flex; flex-direction: column; gap: $Space1; padding-top: $Space3; border-top: 1px solid $Hairline; }
+    h2 { font-size: $SizeLg; line-height: 1.3; }
+    p { color: $InkSoft; font-size: $SizeSm; line-height: 1.6; }
+    &.Numbered li { border-top: 0; padding-top: 0; }
+    @media (max-width: 760px) { grid-template-columns: 1fr; gap: $Space4; }
+  }
+  .GuideNo { font-family: $Serif; font-size: $SizeDisplay; line-height: 1; color: rgba($InkSoft, 0.8); font-variant-numeric: lining-nums; margin-bottom: $Space1; }
+  .GuideSplit {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: $Space5; align-items: start;
+    h2 { font-size: $SizeXl; line-height: 1.15; }
+    p { margin-bottom: $Space2; color: $InkSoft; font-size: $SizeMd; line-height: 1.6; }
+    @media (max-width: 760px) { grid-template-columns: 1fr; gap: $Space3; }
+  }
+  .GuideLink {
+    color: $Accent; font-size: $SizeSm; font-weight: 500; text-decoration: none; white-space: nowrap;
+    &:hover { text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; border-radius: 4px; }
+  }
+  .GuideBand { padding: $Space6 0; background: $Ink; }
+  .GuideBandInner {
+    display: flex; align-items: center; justify-content: space-between; gap: $Space3; flex-wrap: wrap;
+    h2 { color: $Surface; font-size: $SizeXl; line-height: 1.2; }
+  }
+  .GuideActions {
+    display: flex; align-items: center; gap: $Space3; flex-wrap: wrap;
+    .BtnPrimary:focus-visible { outline-color: $Surface; }
+    .GuideLink { color: $Surface; text-decoration: underline; text-underline-offset: 4px; }
+    .GuideLink:focus-visible { outline-color: $Surface; }
+  }
+}

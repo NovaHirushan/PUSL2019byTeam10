@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+client/.env
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+npm-debug.log*
+.vite/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+database/mssql/
+scripts/

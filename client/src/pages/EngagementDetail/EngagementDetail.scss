@@ -1,0 +1,63 @@
+@use "../../styles/Tokens" as *;
+
+.Workspace {
+  color: $Ink; font-family: $FontSans;
+  h2 { font-size: $SizeMd; margin: 0; }
+  p { margin: 0; }
+  .Back { padding: 0; margin-bottom: $Space2; }
+  .WorkspaceHead {
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: $Space3; padding-bottom: $Space3; margin-bottom: $Space4; border-bottom: 1px solid $Hairline;
+    h1 { margin: 0; }
+  }
+  .HeadMeta { display: flex; align-items: center; flex-wrap: wrap; gap: $Space1; margin-top: 12px; text-transform: capitalize; small { text-transform: none; } }
+  .Counterparty {
+    display: flex; align-items: center; gap: 12px;
+    div { display: flex; flex-direction: column; }
+    strong { font-size: $SizeSm; font-weight: 600; }
+  }
+  .WorkspaceGrid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: $Space3; align-items: start;
+    @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr); }
+  }
+  .WorkspaceMain, .WorkspaceAside { display: flex; flex-direction: column; gap: $Space3; }
+  .WorkspaceAside { position: sticky; top: $Space6 + $Space3; @media (max-width: 960px) { position: static; order: -1; } }
+  .Card { display: flex; flex-direction: column; gap: $Space2; }
+  .CardHead { display: flex; justify-content: space-between; align-items: center; gap: $Space1; text-transform: capitalize; small { text-transform: none; } }
+  .Muted { color: $InkSoft; font-size: $SizeSm; line-height: 1.55; }
+  .Alert { margin: 0; }
+  .SignList {
+    margin: 0; padding: 0; list-style: none; border-top: 1px solid $Hairline;
+    li { display: flex; justify-content: space-between; gap: $Space2; padding: 12px 0; border-bottom: 1px solid $Hairline; font-size: $SizeSm; }
+    span { color: $InkSoft; }
+    strong { font-weight: 500; }
+  }
+  .NdaCard .BtnPrimary { align-self: flex-start; }
+  .Ledger {
+    margin: 0; border-top: 1px solid $Hairline;
+    div { display: flex; justify-content: space-between; gap: $Space2; padding: 10px 0; border-bottom: 1px solid $Hairline; font-size: $SizeSm; }
+    dt { color: $InkSoft; }
+    dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .Total dt, .Total dd { color: $Ink; font-weight: 600; }
+  }
+  .Wide { width: 100%; }
+  .MilestoneList { margin: 0; padding: 0; list-style: none; border-top: 1px solid $Hairline; }
+  .Milestone { display: flex; flex-direction: column; gap: 12px; padding: $Space2 0; border-bottom: 1px solid $Hairline; &:last-child { border-bottom: 0; padding-bottom: 0; } }
+  .MilestoneHead { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; .Badge { text-transform: capitalize; } }
+  .MilestoneNo { color: $Accent; font-family: $FontMono; font-size: $SizeSm; }
+  .MilestoneTitle { display: flex; flex-direction: column; gap: 2px; min-width: 0; strong { font-size: $SizeSm; font-weight: 600; } }
+  .DeliveryLine { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding-left: 44px; color: $InkSoft; font-size: $SizeXs; .Badge { text-transform: capitalize; } }
+  .ActionForm { display: flex; flex-direction: column; gap: 12px; padding-left: 44px; .ActionForm { padding-left: 0; } .BtnPrimary, .BtnSecondary { align-self: flex-start; } }
+  .Card > .ActionForm { padding-left: 0; }
+  .ActionRow { display: flex; flex-wrap: wrap; gap: $Space1; }
+  .Milestone > .Muted { padding-left: 44px; font-size: $SizeXs; }
+  .EmptyState.Compact { padding: $Space4 $Space2; }
+  .Table td .Badge { text-transform: capitalize; }
+  .StarPicker {
+    display: flex; gap: 4px;
+    button { display: inline-flex; padding: 2px; border: 0; background: none; color: $Hairline; cursor: pointer; border-radius: $RadiusControl; transition: color $Motion; }
+    button.On { color: $Star; }
+    button:focus-visible { outline: 2px solid $Accent; outline-offset: 1px; }
+    svg path { fill: currentColor; }
+  }
+  .DangerText { color: $Danger; align-self: flex-start; }
+}

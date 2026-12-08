@@ -1,0 +1,6 @@
+@use "../../styles/Tokens" as *;
+
+.UserAvatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; border: 1px solid $Hairline; background: $SurfaceAlt; object-fit: cover; overflow: hidden;
+  &.Monogram { color: $InkSoft; font-family: $FontSans; font-weight: 600; letter-spacing: 0.02em; user-select: none; }
+}

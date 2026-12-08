@@ -1,0 +1,28 @@
+@use "../../../styles/Tokens" as *;
+.Auth .AuthCard.Register {
+  max-width: 560px;
+  .RolePick { border: 0; display: flex; flex-direction: column; gap: $Space1; legend { margin-bottom: $Space1; font-size: $SizeXs; font-weight: 500; color: $InkSoft; } }
+  .RoleGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: $Space1; @media (max-width: 560px) { grid-template-columns: 1fr; } }
+  .RoleOption {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid $Hairline;
+    border-radius: $RadiusField;
+    background: $Surface;
+    cursor: pointer;
+    transition: border-color $Motion, box-shadow $Motion;
+    input { position: absolute; opacity: 0; pointer-events: none; }
+    strong { font-size: $SizeSm; font-weight: 600; color: $Ink; }
+    span { font-size: $SizeXs; line-height: 1.4; color: $InkSoft; }
+    &:hover { border-color: $InkSoft; }
+    &.Selected { border-color: $Accent; strong { color: $Accent; } }
+    &:has(input:focus-visible) { border-color: $Accent; box-shadow: $Ring; }
+  }
+  .RolePick:disabled .RoleOption { cursor: not-allowed; background: $SurfaceAlt; }
+  .AuthRow { display: grid; grid-template-columns: 1fr 120px; gap: $Space2; @media (max-width: 560px) { grid-template-columns: 1fr; } }
+  .Country .Input { text-transform: uppercase; }
+  .Consents { display: flex; flex-direction: column; gap: $Space1; label { display: flex; align-items: center; gap: $Space1; font-size: $SizeSm; color: $InkSoft; cursor: pointer; } input { width: 16px; height: 16px; accent-color: $Accent; } }
+}

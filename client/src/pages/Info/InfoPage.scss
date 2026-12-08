@@ -1,0 +1,7 @@
+@use "../../styles/Tokens" as *;
+.InfoPage {
+  article { max-width: 680px; }
+  h1 { margin: 0 0 $Space3; font-family: "Iowan Old Style", Georgia, serif; color: $Ink; }
+  p { margin: 0 0 $Space2; font-size: $SizeMd; line-height: 1.6; color: $Ink; }
+  .InfoActions { display: flex; gap: $Space1; flex-wrap: wrap; margin-top: $Space4; padding-top: $Space3; border-top: 1px solid $Hairline; }
+}

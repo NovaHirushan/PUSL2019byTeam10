@@ -1,0 +1,85 @@
+@use "../../styles/Tokens" as *;
+@keyframes SheetIn { from { opacity: 0; } to { opacity: 1; } }
+.Navbar {
+  --nav-h: 76px;
+  position: sticky; top: 0; z-index: 900; background: $Surface; border-bottom: 1px solid transparent; color: $Ink; font-family: $FontSans; transition: border-color $Motion;
+  &.Scrolled { border-bottom-color: $Hairline; }
+  .NavInner { max-width: 1120px; margin: 0 auto; padding: 0 $Space3; height: var(--nav-h); display: flex; align-items: center; gap: $Space4; }
+  .Brand {
+    display: inline-flex; align-items: center; flex: none; height: 42px; color: $Ink; text-decoration: none; font-size: $SizeMd; font-weight: 600; border-radius: $RadiusControl; transition: opacity $Motion;
+    img { display: block; height: 42px; width: auto; max-width: none; object-fit: contain; }
+    &:hover { opacity: 0.82; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 4px; }
+  }
+  .NavLinks { display: flex; align-items: center; gap: $Space3; flex: 1; min-width: 0; }
+  .NavLink {
+    position: relative; padding: $Space1 0; color: $InkSoft; font-size: $SizeSm; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color $Motion;
+    &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: $Accent; opacity: 0; transform: scaleX(0); transition: opacity $Motion, transform $Motion; }
+    &:hover, &.Active { color: $Ink; }
+    &:hover::after { opacity: 0.4; transform: scaleX(1); }
+    &.Active::after { opacity: 1; transform: scaleX(1); }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; border-radius: 4px; }
+  }
+  .NavActions { position: relative; display: flex; align-items: center; gap: $Space3; margin-left: auto; }
+  .Avatar {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid $Hairline; border-radius: 50%;
+    background: $SurfaceAlt; color: $Ink; font: 600 #{$SizeXs} $FontSans; letter-spacing: 0.02em; cursor: pointer; transition: border-color $Motion, background-color $Motion, color $Motion;
+    &:hover, &[aria-expanded="true"] { border-color: $Ink; background: $Ink; color: $Surface; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; }
+  }
+  .AccountMenu {
+    position: absolute; top: calc(100% + #{$Space1}); right: 0; width: 240px; padding: $Space1 0; display: flex; flex-direction: column; transform-origin: top right;
+    &[hidden] { display: none; }
+  }
+  .MenuHead {
+    padding: $Space1 $Space2 12px; border-bottom: 1px solid $Hairline; margin-bottom: $Space1; display: flex; flex-direction: column; gap: 2px;
+    strong { font-size: $SizeSm; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    small { color: $InkSoft; font-size: $SizeXs; }
+  }
+  .MenuItem {
+    display: flex; align-items: center; width: 100%; padding: $Space1 $Space2; background: none; border: 0;
+    color: $Ink; font: 400 #{$SizeSm} $FontSans; text-align: left; text-decoration: none; cursor: pointer; transition: background-color $Motion, padding-left $Motion, color $Motion;
+    &:hover { background: $SurfaceAlt; padding-left: $Space2 + 4px; color: $Accent; }
+    &:focus-visible { background: $SurfaceAlt; outline: 2px solid $Accent; outline-offset: -2px; }
+  }
+  .SheetBtn {
+    display: none; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: -8px; padding: 0; border: 0; border-radius: $RadiusControl;
+    background: transparent; color: $Ink; cursor: pointer; transition: background-color $Motion;
+    &:hover { background: $SurfaceAlt; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; }
+  }
+  .Sheet {
+    position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; gap: $Space4;
+    padding: $Space3 $Space3 $Space5; background: $Surface; border-top: 1px solid $Hairline; overflow-y: auto; animation: SheetIn 200ms ease;
+    &[hidden] { display: none; }
+  }
+  .SheetLinks, .SheetFoot { display: flex; flex-direction: column; }
+  .SheetLinks .SheetLink { padding: 14px 0; border-bottom: 1px solid $Hairline; font-size: $SizeLg; }
+  .SheetFoot {
+    gap: $Space1;
+    .BtnPrimary { justify-content: center; margin-bottom: $Space1; }
+  }
+  .SheetWho { margin: 0 0 $Space1; color: $InkSoft; font-size: $SizeSm; }
+  .SheetLink {
+    display: block; width: 100%; padding: 10px 0; background: none; border: 0; color: $Ink; font: 400 #{$SizeMd} $FontSans; text-align: left; text-decoration: none; cursor: pointer; transition: color $Motion, padding-left $Motion;
+    &:hover { color: $Accent; padding-left: 4px; }
+    &.Active { color: $Accent; }
+    &:focus-visible { outline: 2px solid $Accent; outline-offset: 2px; border-radius: 4px; }
+  }
+  @media (max-width: 900px) {
+    .NavLinks, .NavActions { display: none; }
+    .SheetBtn { display: inline-flex; margin-left: auto; }
+  }
+  @media (max-width: 720px) {
+    --nav-h: 64px;
+    .NavInner { gap: $Space2; padding: 0 $Space2; }
+    .Brand, .Brand img { height: 34px; }
+    .Sheet { padding: $Space2 $Space2 $Space4; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Navbar .Sheet { animation: none; }
+  .Navbar .NavLink::after { transform: none; }
+  .Navbar .MenuItem:hover { padding-left: $Space2; }
+  .Navbar .SheetLink:hover { padding-left: 0; }
+}

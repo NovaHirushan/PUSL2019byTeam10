@@ -1,0 +1,18 @@
+@use "../../styles/Tokens" as *;
+
+.HuntCard {
+  display: flex; flex-direction: column; gap: $Space2; height: 100%; color: $Ink; text-decoration: none;
+  &:focus-visible { outline: none; border-color: $Accent; box-shadow: $ShadowHover; }
+  .HuntTop { display: flex; flex-wrap: wrap; gap: $Space1; }
+  .HuntClient { display: flex; align-items: center; gap: $Space1; min-width: 0; }
+  .HuntClientText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .HuntClientName { font-size: $SizeSm; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  h3 { margin: 0; overflow-wrap: anywhere; }
+  .HuntMeta { display: flex; flex-wrap: wrap; gap: $Space1 $Space2; margin: 0; font-size: $SizeXs; color: $InkSoft; }
+  .HuntFacts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $Space2; margin: 0; padding-top: $Space2; border-top: 1px solid $Hairline;
+    dt { font-size: $SizeXs; color: $InkSoft; }
+    dd { margin: 0; font-size: $SizeSm; font-weight: 500; font-variant-numeric: tabular-nums; }
+  }
+  .HuntFoot { margin: auto 0 0; font-size: $SizeXs; color: $InkSoft; }
+}

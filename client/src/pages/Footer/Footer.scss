@@ -1,0 +1,44 @@
+@use "../../styles/Tokens" as *;
+.Footer {
+  background: $Ink;
+  color: rgba($Surface, 0.72);
+  font-family: $FontSans;
+  font-size: $SizeSm;
+  a { color: inherit; text-decoration: none; transition: color $Motion, border-color $Motion; }
+  a:hover { color: $Surface; }
+  a:focus-visible, button:focus-visible { outline: 2px solid $Surface; outline-offset: 2px; border-radius: 4px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .FooterInner { max-width: 1120px; margin: 0 auto; padding: $Space6 $Space3 $Space3; }
+  .FooterTop { display: flex; align-items: center; justify-content: space-between; gap: $Space3; flex-wrap: wrap; padding-bottom: $Space4; border-bottom: 1px solid rgba($Surface, 0.14); }
+  .FooterBrand { display: flex; align-items: center; gap: $Space3; flex-wrap: wrap; p { margin: 0; color: $Surface; font-size: $SizeMd; } }
+  .FooterMark { display: inline-flex; align-items: center; color: $Surface; font-size: $SizeLg; font-weight: 600; img { display: block; width: 160px; height: auto; max-width: none; filter: brightness(0) invert(1); } }
+  .FooterFollow { display: flex; align-items: center; gap: $Space2; span { color: $Surface; font-size: $SizeSm; font-weight: 500; } }
+  .FooterSocial {
+    display: flex; gap: $Space1;
+    a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid rgba($Surface, 0.14); border-radius: 50%; transition: color $Motion, background-color $Motion, border-color $Motion, transform $Motion; }
+    a:hover { color: $Ink; background: $Surface; border-color: $Surface; transform: translateY(-2px); }
+    a:active { transform: none; }
+    @media (prefers-reduced-motion: reduce) { a:hover { transform: none; } }
+  }
+  .FooterGrid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: $Space4; padding: $Space5 0; border-bottom: 1px solid rgba($Surface, 0.14);
+    @media (max-width: 960px) { grid-template-columns: repeat(2, 1fr); }
+  }
+  .FooterColTitle { margin: 0 0 $Space2; color: $Surface; font-size: $SizeSm; font-weight: 600; }
+  .FooterCol ul { display: flex; flex-direction: column; gap: 4px; }
+  .FooterCol a { display: inline-block; padding: 4px 0; }
+  .FooterBottom nav a { display: inline-block; padding: 4px 0; }
+  .FooterGrid.Accordion {
+    display: block; padding: $Space1 0;
+    .FooterCol { border-bottom: 1px solid rgba($Surface, 0.14); &:last-child { border-bottom: none; } }
+    .FooterColTitle { margin: 0; }
+    .FooterColTitle button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0; border: none; background: none; color: inherit; font: inherit; cursor: pointer; svg { transition: transform $Motion; } }
+    .FooterCol.Open .FooterColTitle svg { transform: rotate(180deg); }
+    .FooterCol ul { padding-bottom: $Space2; }
+  }
+  .FooterBottom {
+    display: flex; align-items: center; justify-content: space-between; gap: $Space2; flex-wrap: wrap; padding-top: $Space3; font-size: $SizeXs;
+    small { font-size: $SizeXs; color: inherit; }
+    nav { display: flex; gap: $Space3; }
+  }
+}

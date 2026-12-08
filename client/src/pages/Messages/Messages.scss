@@ -1,0 +1,33 @@
+@use "../../styles/Tokens" as *;
+.Inbox {
+  color: $Ink; font-family: $FontSans;
+  .InboxHead { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: $Space2; margin-bottom: $Space3; }
+  h1 { font-size: $SizeXl; font-weight: 600; margin: 0; }
+  .InboxSub { margin: $Space1 0 0; color: $InkSoft; font-size: $SizeSm; max-width: 560px; }
+  .InboxFilter {
+    display: inline-flex; gap: 4px; padding: 4px; background: $SurfaceAlt; border-radius: $RadiusField;
+    button { height: 28px; padding: 0 12px; border: 1px solid transparent; border-radius: $RadiusControl; background: transparent; color: $InkSoft; font: 500 #{$SizeSm} $FontSans; cursor: pointer; transition: background-color $Motion, color $Motion, border-color $Motion; }
+    button:hover { color: $Ink; }
+    button.On { background: $Surface; color: $Ink; border-color: $Hairline; }
+    button:focus-visible { outline: none; box-shadow: $Ring; }
+  }
+  .InboxList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: $Space1; }
+  .InboxRow { display: flex; align-items: center; gap: $Space2; padding: $Space2; color: $Ink; text-decoration: none; }
+  .InboxRow.Unread { border-color: $Accent; }
+  .InboxRow.Unread .InboxName, .InboxRow.Unread .InboxPreview { color: $Ink; font-weight: 600; }
+  .InboxAvatarSk { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+  .InboxBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .InboxLine { display: flex; align-items: center; gap: $Space1; min-width: 0; }
+  .InboxName { font-size: $SizeSm; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .InboxTime { margin-left: auto; font-size: $SizeXs; color: $InkSoft; white-space: nowrap; }
+  .InboxTitle { font-size: $SizeXs; color: $InkSoft; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .InboxPreview { font-size: $SizeSm; color: $InkSoft; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .InboxPreview.Held { color: $Warning; }
+  .InboxMeta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .UnreadDot { width: 8px; height: 8px; border-radius: 50%; background: $Accent; }
+  .Alert .BtnSecondary { flex-shrink: 0; }
+  @media (max-width: 600px) {
+    .InboxRow { align-items: flex-start; }
+    .InboxMeta .Badge:not(:first-child) { display: none; }
+  }
+}

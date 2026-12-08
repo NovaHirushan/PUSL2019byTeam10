@@ -1,0 +1,52 @@
+@use "../../styles/Tokens" as *;
+
+.ClawBuilder {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $Space5 $Space3 $Space6;
+  display: flex;
+  flex-direction: column;
+  gap: $Space3;
+  .Head p { color: $InkSoft; font-size: $SizeSm; margin-top: $Space1; max-width: 680px; }
+  .Layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: $Space3;
+    align-items: start;
+    @media (max-width: 960px) { grid-template-columns: 1fr; }
+  }
+  .Stack {
+    display: flex;
+    flex-direction: column;
+    gap: $Space2;
+    h2 { font-size: $SizeMd; padding-bottom: 12px; border-bottom: 1px solid $Hairline; }
+  }
+  .Skeleton.Line { height: 40px; }
+  .Skeleton.Block { height: 96px; }
+  .Pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $Space2;
+    @media (max-width: 560px) { grid-template-columns: 1fr; }
+  }
+  textarea.Input { resize: vertical; min-height: 200px; line-height: 1.5; }
+  .Input.File { padding-top: 8px; }
+  .Field > small { font-size: $SizeXs; color: $InkSoft; }
+  .FieldFoot { display: flex; justify-content: space-between; gap: $Space1; small { color: $InkSoft; } }
+  .Num { font-variant-numeric: tabular-nums; }
+  .Matrix {
+    width: 100%;
+    table-layout: fixed;
+    th, td { padding: $Space1 6px; vertical-align: top; }
+    thead th { text-align: left; font-size: $SizeSm; font-weight: 600; color: $Ink; small { display: block; font-weight: 400; color: $InkSoft; } }
+    thead th:first-child { width: 34%; }
+    tbody th { text-align: left; font-size: $SizeXs; font-weight: 500; color: $InkSoft; padding-top: 18px; }
+    .Input { width: 100%; text-align: right; }
+    .Error { display: block; font-size: $SizeXs; color: $Danger; margin-top: 4px; }
+    .TotalRow th, .TotalRow td { padding-top: 12px; border-top: 1px solid $Hairline; }
+    .TotalRow td { text-align: right; font-size: $SizeSm; font-weight: 600; color: $Ink; }
+  }
+  .Hint { font-size: $SizeXs; color: $InkSoft; }
+  .Submit { display: flex; justify-content: flex-end; gap: $Space1; padding-top: $Space2; border-top: 1px solid $Hairline; }
+  @media (max-width: 600px) { padding: $Space3 $Space2 $Space5; }
+}

@@ -1,0 +1,123 @@
+@use "../../styles/Tokens" as *;
+
+.ClawDetail {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: $Space5 $Space3 $Space6;
+  color: $Ink;
+  .DetailGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas: "Head Aside" "Body Aside";
+    column-gap: $Space5;
+    row-gap: $Space4;
+    align-items: start;
+    @media (max-width: 960px) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "Head" "Aside" "Body";
+    }
+  }
+  .DetailHead { grid-area: Head; display: flex; flex-direction: column; gap: $Space2; }
+  .DetailBody { grid-area: Body; display: flex; flex-direction: column; gap: $Space4; }
+  .DetailAside {
+    grid-area: Aside;
+    position: sticky;
+    top: $Space6 + $Space3;
+    @media (max-width: 960px) { position: static; }
+    .Card { display: flex; flex-direction: column; }
+  }
+  .Crumbs {
+    display: flex;
+    gap: $Space1;
+    font-size: $SizeXs;
+    color: $InkSoft;
+    a { color: $Accent; text-decoration: none; &:hover { text-decoration: underline; } }
+  }
+  .PouncerBar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: $SizeSm;
+    img { width: $Space4; height: $Space4; border-radius: 50%; object-fit: cover; border: 1px solid $Hairline; }
+    .RatingText { color: $InkSoft; }
+  }
+  .ClawCover { margin-top: $Space1; }
+  .Skeleton.ClawCover { display: block; width: 100%; aspect-ratio: $BannerRatio; border-radius: $RadiusCard; }
+  .Section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    .Description { white-space: pre-line; font-size: $SizeSm; line-height: 1.7; color: $InkSoft; }
+  }
+  .TierCard { padding: 0; overflow: hidden; }
+  .TierTabs {
+    display: flex;
+    border-bottom: 1px solid $Hairline;
+    button {
+      flex: 1;
+      height: 44px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: $SurfaceAlt;
+      font-family: $FontSans;
+      font-size: $SizeSm;
+      font-weight: 500;
+      color: $InkSoft;
+      cursor: pointer;
+      transition: color $Motion, border-color $Motion, background-color $Motion;
+      &:hover:not(:disabled) { color: $Ink; }
+      &:focus-visible { outline: 2px solid $Accent; outline-offset: -2px; }
+      &:disabled { cursor: not-allowed; }
+      &.Active { background: $Surface; color: $Accent; border-bottom-color: $Accent; }
+    }
+  }
+  .TierPanel { padding: $Space3; display: flex; flex-direction: column; gap: $Space2; }
+  .TierPrice {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    span { font-size: $SizeLg; font-weight: 600; }
+  }
+  .TierDeliverables { font-size: $SizeSm; line-height: 1.6; color: $InkSoft; white-space: pre-line; }
+  .TierFacts, .StatGrid {
+    display: grid;
+    gap: 12px;
+    padding-top: $Space2;
+    border-top: 1px solid $Hairline;
+    div { display: flex; flex-direction: column; gap: 2px; }
+    dt { font-size: $SizeXs; color: $InkSoft; }
+    dd { font-size: $SizeSm; font-weight: 500; }
+  }
+  .TierFacts { grid-template-columns: 1fr 1fr; }
+  .StatGrid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .MoneyNote { font-size: $SizeXs; color: $InkSoft; line-height: 1.5; }
+  .OrderForm { display: flex; flex-direction: column; gap: 12px; }
+  .NotesTally { align-self: flex-end; }
+  .OrderButton { width: 100%; }
+  .OrderError { font-size: $SizeXs; color: $Danger; background: rgba($Danger, 0.08); border-radius: $RadiusControl; padding: $Space1 12px; }
+  .OrderNote {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: $Space2;
+    background: $SurfaceAlt;
+    border-radius: $RadiusControl;
+    font-size: $SizeSm;
+    color: $InkSoft;
+    .BtnPrimary, .BtnSecondary { width: 100%; }
+  }
+  .PouncerCard { display: flex; flex-direction: column; gap: $Space2; }
+  .PouncerTop {
+    display: flex;
+    align-items: center;
+    gap: $Space2;
+    img { width: $Space6; height: $Space6; border-radius: 50%; object-fit: cover; border: 1px solid $Hairline; }
+    div { display: flex; flex-direction: column; gap: 2px; }
+    strong { font-size: $SizeMd; font-weight: 600; }
+    span { font-size: $SizeXs; color: $InkSoft; }
+  }
+  .Skeleton.ClawCover { border: none; }
+  .DetailAside .Skeleton { width: 100%; }
+}
