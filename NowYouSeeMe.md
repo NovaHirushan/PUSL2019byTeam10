@@ -200,7 +200,7 @@ Open-Source Stack <br>
 +**Docker (https://www.docker.com/)** <br>
 +**Every other library is listed with its version in `client/package.json` & `server/package.json`** <br><br>
 
-### Courses & Knowledge <br>
+### Courses & Knowledge Credits <br>
 Technical <br>
 +**W3Schools (https://www.w3schools.com/)** for HTML, CSS, JS & SQL *(referred: 2017-2019)* <br>
 +**GeeksforGeeks (https://www.geeksforgeeks.org/)** for core theories in BDSM *(referred: 2018)* <br>
@@ -213,15 +213,14 @@ Technical <br>
 +**YouTube (https://www.youtube.com/)** for further studies *(referred: Fall 2026)* <br>
 <br>
 Non-Technical <br>
++**Case study breakdown (Amazon for ISBN gathering + Libgen for downloading)** *(referred: 2017-2025)* <br>
 +**Color palette & design theme adopted from McKinsey & Company (https://www.mckinsey.com/)** *(referred: Winter 2025)* <br><br>
 
 ## Links
 +**Term Project Guidebook**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQqkXAm5elG_R593HWzKFuYCEgUDaDTBWB5ljZR8bU18vuUMDw <br>
 +**Demo Video**: https://youtu.be/cP-MwXUoALE <br>
-+**Team Presentation**:     
-<br>
-+**Report**:
-<br>
++**Team Presentation**: <br>
++**Report**:<br>
 +**AI Declaration**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQpjaYPk4RW6QJl3xyG_A3AoEgUD9LceEHrFtyQKUCkO93Q5dw
 <br>
 ## Further Clarifications
