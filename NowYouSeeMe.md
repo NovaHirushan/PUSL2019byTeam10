@@ -203,7 +203,10 @@ Open-Source Stack <br>
 ### Course & Knowledge <br>
 Technical <br>
 +**W3Schools (https://www.w3schools.com/)** for HTML, CSS, JS & SQL *(referred: 2017-2019)* <br>
-+**GeeksforGeeks (https://www.geeksforgeeks.org/)** for core theory: Normalization, EER mapping, indexing & transactions *(referred: 2018)* <br>
++**GeeksforGeeks (https://www.geeksforgeeks.org/)** for core theories in BDSM *(referred: 2018)* <br>
++**Docker docs (https://docs.docker.com/)** *(referred: Spring 2022)* <br>
++**HCI, Computer Graphics & Visualization (PUSL3122 @NSBM)**  *(referred: Winter 2025)* <br>
++**Professional usage of docker (Prof. Dixon @NSBM)** *(referred: Winter 2025)* <br>
 +**Cyber Law Policy & Professional Ethics (NIT2241 @NSBM)** *(referred: Spring 2026)* <br>
 +**Information Management & Retrieval (PUSL2019 @NSBM)** *(referred: Summer–Fall 2026)* <br>
 +**Information Assurance & Security (CN306.3 @NSBM)** *(referred: Summer–Fall 2026)* <br>
