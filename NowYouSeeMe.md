@@ -219,10 +219,9 @@ Non-Technical <br>
 ## Links
 +**Term Project Guidebook**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQqkXAm5elG_R593HWzKFuYCEgUDaDTBWB5ljZR8bU18vuUMDw <br>
 +**Demo Video**: https://youtu.be/cP-MwXUoALE <br>
-+**Team Presentation**: <br>
-+**Report**:<br>
-+**AI Declaration**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQpjaYPk4RW6QJl3xyG_A3AoEgUD9LceEHrFtyQKUCkO93Q5dw
-<br>
++**Team Presentation**: https://nsbm365-my.sharepoint.com/:f:/g/personal/lcshirushan_students_nsbm_ac_lk/cgogzLFxniX0SJE6qoq1BkMiEgUDVesIngQQnooTcRry3Nv8YQ<br>
++**Report**: https://nsbm365-my.sharepoint.com/:f:/g/personal/lcshirushan_students_nsbm_ac_lk/cgriyg_VjY3dRrcI-kbEjT75EgUDzNvi7ANInNlTA8xzzFCOeg <br>
++**AI Declaration**: https://nsbm365-my.sharepoint.com/:b:/g/personal/lcshirushan_students_nsbm_ac_lk/cQpv_O1tVROhRqZYKqi5Mg9fEgUDiOc4n37Zzrmh2QBEKt6ySw <br>
 ## Further Clarifications
 In the spirit of full transparency, here's every AI tool that touched this project & exactly what it did: <br>
 
